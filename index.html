@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10110f">
+    <meta name="description" content="You use AI every day. But do you actually understand it? Take the 16-question AI literacy stress test.">
+    <meta property="og:title" content="LLM or BS? — How AI literate are you, really?">
+    <meta property="og:description" content="16 questions. Three dimensions. Absolutely no participation trophies for your chatbot usage.">
+    <title>LLM or BS? — How AI literate are you, really?</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="quiz-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="LLM or BS home"><span class="wordmark-mark">?</span> LLM <span class="wordmark-or">OR</span> BS<span class="wordmark-stop">.</span></a>
+        <div class="topbar-meta"><span class="live-dot"></span><span>THE AI LITERACY STRESS TEST</span><span class="topbar-year">EST. 2026</span></div>
+        <a class="topbar-link" href="#about">WHAT'S THIS? <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="main">
+        <section class="view intro-view" id="intro-view" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A VERY UNOFFICIAL REALITY CHECK</p>
+            <h1 id="hero-title">LLM <span class="headline-or">OR</span><br><span class="headline-bs">BS<span>?</span></span></h1>
+            <p class="hero-tagline">How AI literate are you, <em>really?</em></p>
+            <p class="hero-description">You use AI every day. Cute. But do you know what it's actually doing, where it falls apart, and when it's confidently making things up?</p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="start-button" type="button"><span>PROVE YOU GET IT</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+              <span class="hero-time"><span aria-hidden="true">◷</span> 16 QUESTIONS <i></i> ~6 MIN</span>
+            </div>
+            <p class="hero-note"><span aria-hidden="true">↳</span> No sign-up. No data collection. Just you and your confidence.</p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-orbit orbit-three"></div>
+            <div class="art-crosshair crosshair-top">+</div>
+            <div class="art-crosshair crosshair-bottom">+</div>
+            <div class="art-stamp">NOT<br>MAGIC<span>™</span></div>
+            <div class="art-main">AI<span>≠</span><br>ALL-KNOWING</div>
+            <div class="art-caption">A LANGUAGE MODEL IS NOT A<br>LIQUIDITY MODEL. OR A MIND.</div>
+            <span class="art-index">FIG. 01 / VERY ONLINE</span>
+          </div>
+          <div class="hero-bottom"><span>01 — KNOW THE MACHINE</span><span>02 — SPOT THE NONSENSE</span><span>03 — EARN YOUR BRAGGING RIGHTS</span></div>
+          <div class="scroll-hint" aria-hidden="true">↓ SCROLL TO CALIBRATE</div>
+        </section>
+
+        <section class="about-strip" id="about" aria-label="About the quiz">
+          <div class="about-label">THE BRIEF</div>
+          <p>Not a test of how many prompts you’ve saved. A test of whether you understand the tool you’re trusting with your emails, your research, and—apparently—your entire personality.</p>
+          <div class="dimension-chips"><span>CONCEPTUAL <b>40%</b></span><span>PRACTICAL <b>30%</b></span><span>CRITICAL THINKING <b>30%</b></span></div>
+        </section>
+
+        <section class="view quiz-view" id="quiz-view" aria-labelledby="question-title" hidden>
+          <div class="quiz-topline">
+            <button class="text-button" id="quit-button" type="button">← EXIT QUIZ</button>
+            <span class="quiz-edition">LLM OR BS? <span>/</span> THE CHALLENGE</span>
+            <span class="quiz-timer" aria-label="Estimated quiz duration"><span aria-hidden="true">◷</span> <span id="time-estimate">~6 MIN</span></span>
+          </div>
+          <div class="progress-meta"><span id="progress-label">QUESTION 01 <span>/ 15</span></span><span id="progress-percent">07% COMPLETE</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <div class="question-layout" id="question-panel">
+            <div class="question-side">
+              <div class="dimension-tag"><span class="dimension-dot"></span><span id="dimension-label">CONCEPTUAL KNOWLEDGE</span></div>
+              <p class="question-counter" id="question-counter">01<span> / 15</span></p>
+              <div class="side-doodle" aria-hidden="true">THINK<br><span>BEFORE</span><br>YOU CLICK<span class="doodle-dot">.</span></div>
+            </div>
+            <div class="question-main">
+              <p class="question-kicker" id="question-kicker">THE BASICS, BUT MAKE THEM ACCURATE.</p>
+              <h2 id="question-title" tabindex="-1"></h2>
+              <div class="answer-list" id="answer-list" role="group" aria-label="Answer choices"></div>
+              <div class="feedback-panel" id="feedback-panel" aria-live="polite" hidden>
+                <div class="feedback-heading"><span id="feedback-icon" aria-hidden="true"></span><span id="feedback-verdict"></span><span class="feedback-reaction" id="feedback-reaction"></span></div>
+                <p id="feedback-copy"></p>
+                <button class="button button-primary next-button" id="next-button" type="button"><span>NEXT QUESTION</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-footer"><span>TRUST YOUR BRAIN, NOT THE CONFIDENCE LEVEL.</span><span>YOUR ANSWERS STAY ON THIS DEVICE.</span></div>
+        </section>
+
+        <section class="view results-view" id="results-view" aria-labelledby="results-title" hidden>
+          <div class="results-topline"><span class="eyebrow"><span class="eyebrow-line"></span> THE VERDICT IS IN</span><span class="result-id" id="result-id">LLM/BS — FIELD REPORT 001</span></div>
+          <div class="result-hero">
+            <div class="grade-lockup">
+              <span class="grade-label">YOUR AI LITERACY GRADE</span>
+              <div class="grade-number" id="grade-number">—</div>
+              <span class="grade-out-of">OUT OF 5</span>
+            </div>
+            <div class="result-headline">
+              <p class="result-score-label">OVERALL ACCURACY <span id="overall-score">—%</span></p>
+              <h1 id="results-title"></h1>
+              <p id="grade-description"></p>
+              <div class="score-track"><span id="overall-score-bar"></span></div>
+              <p class="gate-note" id="gate-note"></p>
+            </div>
+          </div>
+          <div class="results-grid">
+            <section class="score-breakdown" aria-labelledby="breakdown-title">
+              <div class="section-heading"><h2 id="breakdown-title">THE RECEIPTS</h2><span>BY DIMENSION</span></div>
+              <div id="dimension-scores"></div>
+            </section>
+            <section class="personal-feedback" aria-labelledby="feedback-title">
+              <div class="section-heading"><h2 id="feedback-title">YOUR READOUT</h2><span>NO FLUFF</span></div>
+              <p id="personalized-feedback"></p>
+              <div class="recommendation-block"><span class="recommendation-label">YOUR NEXT RABBIT HOLE</span><ul id="recommendations"></ul></div>
+            </section>
+          </div>
+          <section class="grade-scale" aria-labelledby="grade-scale-title">
+            <div class="section-heading"><h2 id="grade-scale-title">HOW THE GRADING WORKS</h2><span>TRANSPARENT, NOT VIBES-BASED</span></div>
+            <p>Dimensions are weighted: conceptual 40%, practical 30%, critical thinking 30%. A high total alone won’t unlock the top grades.</p>
+            <div class="grade-rules">
+              <span><b>5</b> ≥90% overall + ≥80% in <em>each</em> dimension</span>
+              <span><b>4</b> ≥75% overall + ≥60% in each</span>
+              <span><b>3</b> ≥60% overall + ≥40% in each</span>
+              <span><b>2</b> ≥40% overall</span>
+              <span><b>1</b> Below 40% overall</span>
+            </div>
+          </section>
+          <div class="result-actions">
+            <button class="button button-primary" id="download-button" type="button"><span>DOWNLOAD YOUR SCORECARD</span><span class="button-arrow" aria-hidden="true">↓</span></button>
+            <a class="button button-secondary" id="linkedin-button" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener noreferrer"><span>SHARE ON LINKEDIN</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <button class="button button-secondary" id="copy-button" type="button"><span>COPY RESULT LINK</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button class="text-button retake-button" id="retake-button" type="button">↻ TAKE IT AGAIN</button>
+          </div>
+          <p class="result-disclaimer" id="result-disclaimer">A tiny internet quiz, not a professional qualification. Your score is saved nowhere unless you choose to share it.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer"><a class="footer-brand" href="./">LLM <span>OR</span> BS<span class="wordmark-stop">.</span></a><span>BUILT FOR THE CURIOUS & THE CONFIDENTLY WRONG.</span><a href="#about">A HEALTHY DOSE OF SKEPTICISM ↗</a></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

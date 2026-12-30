@@ -1,0 +1,393 @@
+(() => {
+  "use strict";
+
+  const data = window.QUIZ_DATA;
+  const elements = {
+    intro: document.querySelector("#intro-view"),
+    quiz: document.querySelector("#quiz-view"),
+    results: document.querySelector("#results-view"),
+    start: document.querySelector("#start-button"),
+    quit: document.querySelector("#quit-button"),
+    next: document.querySelector("#next-button"),
+    retake: document.querySelector("#retake-button"),
+    download: document.querySelector("#download-button"),
+    linkedin: document.querySelector("#linkedin-button"),
+    copy: document.querySelector("#copy-button"),
+    questionTitle: document.querySelector("#question-title"),
+    questionKicker: document.querySelector("#question-kicker"),
+    answerList: document.querySelector("#answer-list"),
+    feedback: document.querySelector("#feedback-panel"),
+    feedbackIcon: document.querySelector("#feedback-icon"),
+    feedbackVerdict: document.querySelector("#feedback-verdict"),
+    feedbackReaction: document.querySelector("#feedback-reaction"),
+    feedbackCopy: document.querySelector("#feedback-copy"),
+    progressLabel: document.querySelector("#progress-label"),
+    progressPercent: document.querySelector("#progress-percent"),
+    progressFill: document.querySelector("#progress-fill"),
+    progressTrack: document.querySelector(".progress-track"),
+    dimension: document.querySelector("#dimension-label"),
+    counter: document.querySelector("#question-counter"),
+    grade: document.querySelector("#grade-number"),
+    title: document.querySelector("#results-title"),
+    description: document.querySelector("#grade-description"),
+    score: document.querySelector("#overall-score"),
+    scoreBar: document.querySelector("#overall-score-bar"),
+    gateNote: document.querySelector("#gate-note"),
+    dimensionScores: document.querySelector("#dimension-scores"),
+    personalized: document.querySelector("#personalized-feedback"),
+    recommendations: document.querySelector("#recommendations"),
+    resultId: document.querySelector("#result-id"),
+    disclaimer: document.querySelector("#result-disclaimer"),
+    toast: document.querySelector("#toast")
+  };
+
+  let questionIndex = 0;
+  let answers = [];
+  let toastTimeout;
+
+  const pad = (value) => String(value).padStart(2, "0");
+  const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  const setView = (view) => {
+    elements.intro.hidden = view !== "intro";
+    elements.quiz.hidden = view !== "quiz";
+    elements.results.hidden = view !== "results";
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  };
+
+  function startQuiz() {
+    questionIndex = 0;
+    answers = [];
+    setView("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const question = data.questions[questionIndex];
+    const dimension = data.dimensions[question.dimension];
+    const total = data.questions.length;
+    const completed = questionIndex;
+    const percent = Math.round((completed / total) * 100);
+
+    elements.progressLabel.innerHTML = `QUESTION ${pad(questionIndex + 1)} <span>/ ${total}</span>`;
+    elements.progressPercent.textContent = `${pad(percent)}% COMPLETE`;
+    elements.progressFill.style.width = `${percent}%`;
+    elements.progressTrack.setAttribute("aria-valuenow", String(completed));
+    elements.progressTrack.setAttribute("aria-valuemax", String(total));
+    elements.dimension.textContent = dimension.label.toUpperCase();
+    document.querySelector(".dimension-dot").style.background = dimension.color;
+    elements.counter.innerHTML = `${pad(questionIndex + 1)}<span> / ${total}</span>`;
+    elements.questionKicker.textContent = question.kicker;
+    elements.questionTitle.textContent = question.question;
+    elements.feedback.hidden = true;
+    elements.answerList.replaceChildren();
+
+    question.answers.forEach((answer, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "answer-option";
+      button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-text"></span><span class="answer-mark" aria-hidden="true"></span>`;
+      button.querySelector(".answer-text").textContent = answer;
+      button.addEventListener("click", () => chooseAnswer(index));
+      elements.answerList.append(button);
+    });
+    elements.answerList.setAttribute("aria-label", `${dimension.label}: ${question.answers.length} answer choices`);
+  }
+
+  function chooseAnswer(selectedIndex) {
+    if (answers[questionIndex] !== undefined) return;
+    const question = data.questions[questionIndex];
+    const correct = selectedIndex === question.correct;
+    answers[questionIndex] = selectedIndex;
+
+    [...elements.answerList.children].forEach((button, index) => {
+      button.disabled = true;
+      if (index === question.correct) button.classList.add("is-correct");
+      if (index === selectedIndex && !correct) button.classList.add("is-wrong");
+      button.setAttribute("aria-pressed", String(index === selectedIndex));
+    });
+
+    elements.feedback.hidden = false;
+    elements.feedback.classList.toggle("feedback-correct", correct);
+    elements.feedbackIcon.textContent = correct ? "✓" : "×";
+    elements.feedbackVerdict.textContent = correct ? "CORRECT. LOOK AT YOU." : "NOT QUITE. THE MACHINE REMAINS UNIMPRESSED.";
+    elements.feedbackReaction.textContent = correct ? "NICE." : question.wrong[selectedIndex];
+    elements.feedbackCopy.textContent = question.explanation;
+    elements.next.querySelector("span").textContent = questionIndex === data.questions.length - 1 ? "SEE MY RESULTS" : "NEXT QUESTION";
+    elements.feedback.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+    elements.next.focus({ preventScroll: true });
+  }
+
+  function calculateScores() {
+    const dimensions = {};
+    Object.keys(data.dimensions).forEach((key) => {
+      const questions = data.questions.filter((question) => question.dimension === key);
+      const correct = questions.reduce((count, question, index) => {
+        const originalIndex = data.questions.indexOf(question);
+        return count + (answers[originalIndex] === question.correct ? 1 : 0);
+      }, 0);
+      dimensions[key] = Math.round((correct / questions.length) * 100);
+    });
+
+    const overall = Math.round(Object.entries(dimensions).reduce((score, [key, value]) => score + value * data.dimensions[key].weight, 0));
+    return { dimensions, overall };
+  }
+
+  function getGrade(overall, dimensions) {
+    return data.gradeThresholds.find((threshold) =>
+      overall >= threshold.overall &&
+      Object.values(dimensions).every((score) => score >= threshold.minimumDimension)
+    ).grade;
+  }
+
+  function showResults(sharedScores = null) {
+    const scores = sharedScores || calculateScores();
+    const grade = getGrade(scores.overall, scores.dimensions);
+    const gradeInfo = data.grades[grade];
+    const labels = Object.keys(data.dimensions);
+    const sorted = [...labels].sort((a, b) => scores.dimensions[b] - scores.dimensions[a]);
+    const strongest = sorted[0];
+    const weakest = sorted[sorted.length - 1];
+    const lowestScore = scores.dimensions[weakest];
+    const missedTopics = new Map();
+
+    if (!sharedScores) {
+      data.questions.forEach((question, index) => {
+        if (answers[index] !== question.correct) {
+          missedTopics.set(question.topic, (missedTopics.get(question.topic) || 0) + 1);
+        }
+      });
+    }
+
+    elements.grade.textContent = String(grade);
+    elements.title.textContent = gradeInfo.title;
+    elements.description.textContent = gradeInfo.description;
+    elements.score.textContent = `${scores.overall}%`;
+    elements.scoreBar.style.width = `${scores.overall}%`;
+    elements.resultId.textContent = sharedScores ? "LLM/BS — SHARED FIELD REPORT" : `LLM/BS — FIELD REPORT ${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+    elements.gateNote.textContent = grade < 5 && scores.overall >= 90
+      ? `Your overall score qualifies for ${grade < 4 ? "a high grade" : "grade 5"}, but at least one dimension is below the minimum competency threshold for the next level.`
+      : `Your grade reflects your weighted score and minimum competency across all three dimensions.`;
+    elements.personalized.textContent = lowestScore === scores.dimensions[strongest]
+      ? lowestScore === 100
+        ? "A clean sweep: 100% across all three dimensions. You’ve earned the bragging rights—now try designing an evaluation that can catch a model bluffing."
+        : `Your results are evenly balanced at ${lowestScore}% across all three dimensions. Keep building depth across the board with real examples and verified sources.`
+      : `${data.dimensions[strongest].label} is your strongest dimension at ${scores.dimensions[strongest]}%. ${data.dimensions[weakest].label} is your best opportunity to level up at ${lowestScore}%.`;
+    elements.dimensionScores.replaceChildren();
+    labels.forEach((key) => {
+      const dimension = data.dimensions[key];
+      const row = document.createElement("div");
+      row.className = "dimension-score-row";
+      row.innerHTML = `<div class="dimension-score-heading"><span></span><b></b><strong></strong></div><div class="dimension-score-track"><span></span></div>`;
+      row.querySelector(".dimension-score-heading > span").textContent = dimension.shortLabel;
+      row.querySelector(".dimension-score-heading > b").textContent = `${Math.round(dimension.weight * 100)}% WEIGHT`;
+      row.querySelector(".dimension-score-heading > strong").textContent = `${scores.dimensions[key]}%`;
+      row.querySelector(".dimension-score-heading > span").style.setProperty("--dimension-color", dimension.color);
+      row.querySelector(".dimension-score-track > span").style.width = `${scores.dimensions[key]}%`;
+      row.querySelector(".dimension-score-track > span").style.background = dimension.color;
+      elements.dimensionScores.append(row);
+    });
+    elements.recommendations.replaceChildren();
+    const recommendations = [...missedTopics.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([topic]) => data.recommendations[topic]);
+    if (recommendations.length === 0) {
+      recommendations.push(sharedScores
+        ? `Keep sharpening your ${data.dimensions[weakest].label.toLowerCase()} skills with real-world examples and reliable sources.`
+        : data.recommendations.advanced);
+    }
+    recommendations.forEach((recommendation) => {
+      const item = document.createElement("li");
+      item.textContent = recommendation;
+      elements.recommendations.append(item);
+    });
+
+    elements.disclaimer.textContent = sharedScores
+      ? "This is a shared score snapshot, not a verified credential. Take the quiz yourself to get your own report."
+      : "A tiny internet quiz, not a professional qualification. Your score is saved nowhere unless you choose to share it.";
+    elements.retake.textContent = sharedScores ? "↻ TAKE THE QUIZ YOURSELF" : "↻ TAKE IT AGAIN";
+    updateShareLink(grade, scores);
+    setView("results");
+  }
+
+  function updateShareLink(grade, scores) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.searchParams.set("report", "1");
+    url.searchParams.set("score", String(scores.overall));
+    Object.entries(scores.dimensions).forEach(([key, value]) => url.searchParams.set(key, String(value)));
+    const shareUrl = url.toString();
+    const gradeTitle = data.grades[grade].title;
+    const summary = `I got ${grade}/5 — ${gradeTitle} — on LLM or BS?, the AI literacy challenge. How AI literate are you, really?`;
+    elements.linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(summary)}`;
+    elements.copy.dataset.resultUrl = shareUrl;
+  }
+
+  function showSharedReport() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("report") !== "1") return false;
+    const parseScore = (key) => {
+      const value = Number(params.get(key));
+      return Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0;
+    };
+    const dimensions = {
+      conceptual: parseScore("conceptual"),
+      practical: parseScore("practical"),
+      critical: parseScore("critical")
+    };
+    const overall = Math.round(Object.entries(dimensions).reduce((score, [key, value]) => score + value * data.dimensions[key].weight, 0));
+    showResults({ dimensions, overall });
+    return true;
+  }
+
+  function downloadScorecard() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      showToast("Your browser couldn't create the scorecard. Try taking a screenshot instead.");
+      return;
+    }
+
+    const grade = elements.grade.textContent;
+    const background = context.createLinearGradient(0, 0, 1200, 630);
+    background.addColorStop(0, "#11120f");
+    background.addColorStop(1, "#1d1b17");
+    context.fillStyle = background;
+    context.fillRect(0, 0, 1200, 630);
+    context.fillStyle = "#caff38";
+    context.fillRect(0, 0, 1200, 9);
+    context.strokeStyle = "rgba(202,255,56,.11)";
+    context.lineWidth = 1;
+    for (let x = 40; x < 1200; x += 40) {
+      context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 630); context.stroke();
+    }
+    for (let y = 40; y < 630; y += 40) {
+      context.beginPath(); context.moveTo(0, y); context.lineTo(1200, y); context.stroke();
+    }
+    context.fillStyle = "#f0efe8";
+    context.font = "700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    context.fillText("LLM", 58, 73);
+    context.fillStyle = "#85857c";
+    context.font = "500 13px 'SFMono-Regular', Consolas, monospace";
+    context.fillText("OR", 114, 72);
+    context.fillStyle = "#f0efe8";
+    context.font = "700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    context.fillText("BS.", 144, 73);
+    context.fillStyle = "#85857c";
+    context.font = "500 13px 'SFMono-Regular', Consolas, monospace";
+    context.fillText("THE AI LITERACY STRESS TEST", 58, 111);
+    context.fillStyle = "#caff38";
+    context.font = "700 236px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    context.fillText(grade, 48, 373);
+    context.fillStyle = "#85857c";
+    context.font = "500 14px 'SFMono-Regular', Consolas, monospace";
+    context.fillText("OUT OF 5", 70, 414);
+    context.fillStyle = "#f0efe8";
+    context.font = "700 53px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    context.fillText(elements.title.textContent, 388, 237);
+    context.fillStyle = "#caff38";
+    context.font = "500 17px 'SFMono-Regular', Consolas, monospace";
+    context.fillText(`${elements.score.textContent} OVERALL ACCURACY`, 392, 280);
+    context.fillStyle = "#b7b5aa";
+    context.font = "500 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    wrapCanvasText(context, elements.description.textContent, 392, 329, 700, 29, 3);
+    context.fillStyle = "#85857c";
+    context.font = "500 12px 'SFMono-Regular', Consolas, monospace";
+    context.fillText("CONCEPTUAL", 395, 468);
+    context.fillText("PRACTICAL", 644, 468);
+    context.fillText("CRITICAL THINKING", 870, 468);
+    const dimensionKeys = ["conceptual", "practical", "critical"];
+    const barX = [395, 644, 870];
+    dimensionKeys.forEach((key, index) => {
+      const score = Number.parseInt(document.querySelectorAll(".dimension-score-heading strong")[index].textContent, 10);
+      context.fillStyle = "#302f29";
+      context.fillRect(barX[index], 485, index === 2 ? 260 : 205, 9);
+      context.fillStyle = key === "conceptual" ? "#caff38" : key === "practical" ? "#b59bff" : "#ff875e";
+      context.fillRect(barX[index], 485, (index === 2 ? 260 : 205) * score / 100, 9);
+      context.fillStyle = "#f0efe8";
+      context.font = "700 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      context.fillText(`${score}%`, barX[index], 524);
+    });
+    context.fillStyle = "#85857c";
+    context.font = "500 12px 'SFMono-Regular', Consolas, monospace";
+    context.fillText("HOW AI LITERATE ARE YOU, REALLY?  •  TAKE THE TEST", 58, 584);
+    context.fillStyle = "#caff38";
+    context.fillText("TAKE THE TEST ↗", 1010, 584);
+
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        showToast("Your browser couldn't export the scorecard. Try taking a screenshot instead.");
+        return;
+      }
+      const link = document.createElement("a");
+      link.download = "llm-or-bs-scorecard.png";
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }, "image/png");
+  }
+
+  function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = text.split(/\s+/);
+    let line = "";
+    let lines = 0;
+    for (const word of words) {
+      const next = line ? `${line} ${word}` : word;
+      if (context.measureText(next).width > maxWidth && line) {
+        context.fillText(line, x, y + lines * lineHeight);
+        line = word;
+        lines += 1;
+        if (lines === maxLines - 1) break;
+      } else {
+        line = next;
+      }
+    }
+    if (line && lines < maxLines) context.fillText(line, x, y + lines * lineHeight);
+  }
+
+  function showToast(message) {
+    elements.toast.textContent = message;
+    elements.toast.classList.add("toast-visible");
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => elements.toast.classList.remove("toast-visible"), 3200);
+  }
+
+  elements.start.addEventListener("click", startQuiz);
+  elements.quit.addEventListener("click", () => {
+    if (window.confirm("Leave the quiz? Your progress will be lost.")) setView("intro");
+  });
+  elements.next.addEventListener("click", () => {
+    if (questionIndex < data.questions.length - 1) {
+      questionIndex += 1;
+      renderQuestion();
+      elements.questionTitle.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    } else {
+      showResults();
+    }
+  });
+  elements.retake.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.search = "";
+    window.history.replaceState({}, "", url);
+    startQuiz();
+  });
+  elements.download.addEventListener("click", downloadScorecard);
+  elements.copy.addEventListener("click", async () => {
+    const url = elements.copy.dataset.resultUrl;
+    if (!url) {
+      showToast("Couldn't create a result link. Please try taking the quiz again.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Your score link is copied. Go make it everyone’s problem.");
+    } catch (error) {
+      showToast("Couldn't copy automatically. Download your scorecard or share it on LinkedIn.");
+    }
+  });
+
+  if (!showSharedReport()) setView("intro");
+})();
