@@ -65,8 +65,8 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
-      question: "What does an embedding do?",
-      answers: ["Encrypts private text so the model cannot read it.", "Turns information into numbers that can represent learned relationships.", "Stores a perfect, searchable copy of the model’s training data.", "Measures how certain the model is that a statement is true."],
+      question: "LLMs don't read text quite like you do: token IDs are mapped to vectors of numbers called embeddings. So, what's an embedding?",
+      answers: ["Encrypts private text so the model cannot read it.", "A learned list of numbers that represents information and its relationships.", "Stores a perfect, searchable copy of the model’s training data.", "Measures how certain the model is that a statement is true."],
       correct: 1,
       explanation: "An embedding maps text or other data to a numerical vector. Similarity in that space can capture useful relationships—but an embedding is not encryption, a truth meter, or a perfect database.",
       wrong: ["Embeddings are representations, not a privacy feature. Please do not ship secrets on that assumption.", "Exactly. Related concepts can end up closer together in the learned vector space.", "Nope. A vector representation is not a verbatim archive or guaranteed lookup table.", "A distance in embedding space is not a confidence score or truth detector."]
