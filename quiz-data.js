@@ -98,7 +98,7 @@ window.QUIZ_DATA = {
     {
       dimension: "conceptual", topic: "prediction", kicker: "PREDICTION ≠ KNOWING.",
       question: "At its core, a typical language model generates text by…",
-      answers: ["Finding the most factual sentence in a hidden encyclopedia.", "Predicting a likely next token given the context, then continuing.", "Searching the internet for a complete answer before every response.", "Thinking through each word with human-like understanding."],
+      answers: ["Retrieving the closest matching response from its training dataset.", "Running an autoregressive loop that predicts the next token based on the preceding context.", "Searching the internet for an answer before every response.", "Assigning probabilities to every possible sentence and selecting the best one."],
       correct: 1,
       explanation: "A typical autoregressive language model predicts a distribution over the next token given the preceding context, then generates tokens in sequence. Fluent text is not proof of verified facts or human-like thought.",
       wrong: ["There is no built-in universal encyclopedia doing a fact check for every sentence.", "That’s the central idea: next-token prediction, repeated over a sequence.", "Browsing is an extra tool some products can provide—not what every model does by default.", "The output can look thoughtful without establishing human-like understanding."]
