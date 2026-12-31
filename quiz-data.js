@@ -99,13 +99,13 @@ window.QUIZ_DATA = {
       wrong: ["There is no built-in universal encyclopedia doing a fact check for every sentence.", "That’s the central idea: next-token prediction, repeated over a sequence.", "Browsing is an extra tool some products can provide—not what every model does by default.", "The output can look thoughtful without establishing human-like understanding."]
     },
     {
-      dimension: "practical", topic: "throughput", kicker: "OUTPUT SPEED ≠ THINKING SPEED.",
-      question: "An average adult reads roughly 5 tokens per second. Modern LLMs can generate tens or even hundreds of tokens per second. So what does this tell you?",
-      answers: ["LLMs understand information 10–60 times faster than humans.", "LLMs can generate text 10–20 times faster than the average human can read it.", "LLMs process 10–60 times more information per second.", "LLMs can think and respond almost instantly because they don't need to process context."],
+      dimension: "practical", topic: "throughput", kicker: "FAST GENERATION. SLOWER HUMAN REVIEW.",
+      question: "An average adult reads roughly 5 tokens per second. An LLM can generate 100+ tokens per second. So, what's the catch when you're vibe coding?",
+      answers: ["You can review AI-generated code at roughly 100 tokens per second too.", "AI can generate 100+ tokens per second, while you can only read around 5. That's a 20× speed gap.", "AI generates code 20× faster because it understands languages better.", "Generating 100 tokens per second means the AI can process 20× more information than a human."],
       correct: 1,
-      explanation: "Comparing output tokens per second to a person's reading rate tells you how quickly generated text can appear. It doesn't measure comprehension or reasoning—and tokens aren't the same thing as information.",
-      feedbackAside: "Just remember: this compares output speed, not comprehension or reasoning speed.",
-      wrong: ["Fast output isn't evidence that the model understands information faster than a person.", "Right: this compares text generation speed with human reading speed.", "Tokens per second counts generated tokens, not how much information is processed or understood.", "LLMs still process their context; fast output doesn't mean they're skipping it."]
+      explanation: "At those rough rates, an LLM can produce code about 20 times faster than a person can read it. That gap can make careful review the bottleneck; output speed doesn't prove understanding, correctness, or faster human review.",
+      feedbackAside: "The AI can flood you with code faster than you can inspect it. That's not the same as your review magically speeding up.",
+      wrong: ["The model's output speed doesn't make your reading or review speed any faster.", "Right: roughly 100 generated tokens versus 5 read tokens per second is a 20× output-to-reading speed gap.", "Generation speed doesn't show that a model understands programming languages better.", "Tokens per second measures token output, not how much information the model processes."]
     },
     {
       dimension: "practical", topic: "agents", kicker: "AN AGENT IS A SYSTEM, NOT A MODEL INSTALLER.",
@@ -117,11 +117,11 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "practical", topic: "rag", kicker: "GIVE THE MODEL SOURCES. KEEP YOUR RECEIPTS.",
-      question: "What is retrieval-augmented generation (RAG) for?",
-      answers: ["A fine-tuning technique that injects external knowledge into the model's weights.", "Architecture that allows an LLM to use external knowledge at inference time, without retraining or fine-tuning the model.", "Making an AI-generated answer legally authoritative.", "A protocol that allows LLMs to connect directly to external tools and databases."],
-      correct: 1,
-      explanation: "RAG retrieves relevant material—such as passages from a document collection—and places it in the model’s context for generation. Retrieval can help ground answers, but sources can still be incomplete, irrelevant, or misrepresented.",
-      wrong: ["RAG adds a retrieval step at answer time; it is not a training speed hack.", "Exactly. Retrieve useful evidence, then generate with that evidence in context.", "Citations are not a magic authority stamp. Check the source and the claim.", "RAG retrieves at answer time; fine-tuning updates model parameters."]
+      question: "An employee asks an LLM about a policy in the company's internal documentation, which the model wasn't trained on. What mechanism lets it answer using those documents?",
+      answers: ["RAG: retrieve relevant, authorized passages at query time and provide them to the model as context.", "Fine-tuning: retrain the model on every document so it memorizes the latest policies.", "A larger context window: it automatically gives the model access to every company file.", "Lowering the temperature: it makes the model's existing knowledge more accurate."],
+      correct: 0,
+      explanation: "RAG retrieves relevant material—such as passages from internal documentation—and places it in the model's context when it answers. The retrieval system still needs proper access controls, and retrieved sources can be incomplete or misrepresented.",
+      wrong: ["Exactly. RAG retrieves relevant, authorized passages and supplies them as context at answer time.", "Fine-tuning updates model parameters; RAG can supply current documents without retraining the model.", "A context window holds information given to the model; it does not grant access to files by itself.", "Temperature affects output variation, not access to internal documents or factual accuracy."]
     },
     {
       dimension: "practical", topic: "open-weights", kicker: "OPEN WEIGHTS ≠ OPEN EVERYTHING.",
