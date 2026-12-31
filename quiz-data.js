@@ -39,7 +39,7 @@ window.QUIZ_DATA = {
   questions: [
     {
       dimension: "conceptual", topic: "llm-history", kicker: "WHAT YEAR DID IT LAUNCH?",
-      question: "Let's be honest: your first real interaction with AI (well, LLMs) was probably with ChatGPT. The tool that turned everyone into a prompt engineer overnight.",
+      question: "Remember when everyone suddenly started talking to AI? ChatGPT went public and the internet was never quite the same. What year did ChatGPT launch?",
       answers: ["2020", "2021", "2022", "2023"],
       correct: 2,
       explanation: "ChatGPT launched publicly on November 30, 2022.",
