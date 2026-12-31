@@ -34,16 +34,23 @@ window.QUIZ_DATA = {
     bias: "How training data and system design can shape biased outputs",
     verification: "Practical ways to verify AI-generated claims against reliable evidence",
     reliability: "How to evaluate model reliability, uncertainty, and error costs",
+    "llm-history": "How language models developed before ChatGPT brought them into the mainstream",
     advanced: "Advanced challenge: design evaluations that expose failure modes, test source grounding, and measure when a model should abstain."
   },
   questions: [
     {
-      dimension: "conceptual", topic: "tokens", kicker: "THE BASICS, BUT MAKE THEM ACCURATE.",
-      question: "When a language model processes the sentence “unbelievably good,” what is a token?",
-      answers: ["Always one complete word, exactly as you typed it.", "A chunk of text—often a word, part of a word, or punctuation.", "A single letter, because computers only understand characters.", "A unit of meaning that never changes between models."],
-      correct: 1,
-      explanation: "Tokens are the chunks a model actually processes. A token can be a whole word, a word fragment, punctuation, or other text. Tokenization depends on the model—not on neat dictionary boundaries.",
-      wrong: ["Words are tidy. Tokenizers are not.", "Yep. The word “unbelievably” can get split into multiple tokens.", "Letters exist, but models generally tokenize text into larger chunks.", "Different models can use different tokenizers. Consistency would be too convenient."]
+      dimension: "conceptual", topic: "llm-history", kicker: "WHAT YEAR DID IT LAUNCH?",
+      question: "Let's be honest: your first real interaction with AI (well, LLMs) was probably with ChatGPT. The tool that turned everyone into a prompt engineer overnight.",
+      answers: ["2020", "2021", "2022", "2023"],
+      correct: 2,
+      explanation: "ChatGPT launched publicly on November 30, 2022.",
+      feedbackAside: "Plot twist: LLMs existed long before ChatGPT. It just made them impossible to ignore.",
+      proofImage: {
+        src: "src/sam_tweet.png",
+        alt: "Sam Altman's verified post announcing ChatGPT on November 30, 2022.",
+        caption: "Sam Altman announced ChatGPT on November 30, 2022."
+      },
+      wrong: ["Too early. ChatGPT launched in 2022. LLMs were already around.", "Not quite—ChatGPT's public launch was in 2022.", "Correct. ChatGPT launched on November 30, 2022.", "A year late. ChatGPT launched in 2022."]
     },
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",

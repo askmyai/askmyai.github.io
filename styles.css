@@ -164,6 +164,10 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .feedback-correct .feedback-heading { color: var(--acid); }
 .feedback-reaction { margin-left: auto; color: var(--muted); font-size: 8px; text-align: right; text-transform: none; letter-spacing: 0; }
 .feedback-panel p { max-width: 700px; color: #b6b5aa; font-size: 13px; line-height: 1.6; }
+.feedback-panel .feedback-aside { color: var(--acid); font-style: italic; }
+.feedback-proof { max-width: 590px; margin: 16px 0 8px; }
+.feedback-proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.feedback-proof figcaption { margin-top: 7px; color: var(--muted); font: 8px var(--font-mono); text-transform: uppercase; }
 .next-button { min-height: 43px; margin-top: 8px; font-size: 9px; }
 .quiz-footer { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); color: #67685d; font-size: 8px; }
 

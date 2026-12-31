@@ -21,6 +21,10 @@
     feedbackVerdict: document.querySelector("#feedback-verdict"),
     feedbackReaction: document.querySelector("#feedback-reaction"),
     feedbackCopy: document.querySelector("#feedback-copy"),
+    feedbackAside: document.querySelector("#feedback-aside"),
+    feedbackProof: document.querySelector("#feedback-proof"),
+    feedbackProofImage: document.querySelector("#feedback-proof-image"),
+    feedbackProofCaption: document.querySelector("#feedback-proof-caption"),
     progressLabel: document.querySelector("#progress-label"),
     progressPercent: document.querySelector("#progress-percent"),
     progressFill: document.querySelector("#progress-fill"),
@@ -79,6 +83,8 @@
     elements.questionKicker.textContent = question.kicker;
     elements.questionTitle.textContent = question.question;
     elements.feedback.hidden = true;
+    elements.feedbackAside.hidden = true;
+    elements.feedbackProof.hidden = true;
     elements.answerList.replaceChildren();
 
     question.answers.forEach((answer, index) => {
@@ -112,6 +118,14 @@
     elements.feedbackVerdict.textContent = correct ? "CORRECT. LOOK AT YOU." : "NOT QUITE. THE MACHINE REMAINS UNIMPRESSED.";
     elements.feedbackReaction.textContent = correct ? "NICE." : question.wrong[selectedIndex];
     elements.feedbackCopy.textContent = question.explanation;
+    elements.feedbackAside.textContent = question.feedbackAside || "";
+    elements.feedbackAside.hidden = !question.feedbackAside;
+    if (question.proofImage) {
+      elements.feedbackProofImage.src = question.proofImage.src;
+      elements.feedbackProofImage.alt = question.proofImage.alt;
+      elements.feedbackProofCaption.textContent = question.proofImage.caption;
+      elements.feedbackProof.hidden = false;
+    }
     elements.next.querySelector("span").textContent = questionIndex === data.questions.length - 1 ? "SEE MY RESULTS" : "NEXT QUESTION";
     elements.feedback.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
     elements.next.focus({ preventScroll: true });
