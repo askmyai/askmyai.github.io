@@ -165,6 +165,8 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .feedback-reaction { margin-left: auto; color: var(--muted); font-size: 8px; text-align: right; text-transform: none; letter-spacing: 0; }
 .feedback-panel p { max-width: 700px; color: #b6b5aa; font-size: 13px; line-height: 1.6; }
 .feedback-panel .feedback-aside { color: var(--acid); font-style: italic; }
+.feedback-resource { display: inline-block; margin: 4px 0 10px; color: var(--acid); font: 9px/1.6 var(--font-mono); text-transform: uppercase; }
+.feedback-resource:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .feedback-proof { max-width: 590px; margin: 16px 0 8px; }
 .feedback-proof img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
 .feedback-proof figcaption { margin-top: 7px; color: var(--muted); font: 8px var(--font-mono); text-transform: uppercase; }

@@ -22,6 +22,7 @@
     feedbackReaction: document.querySelector("#feedback-reaction"),
     feedbackCopy: document.querySelector("#feedback-copy"),
     feedbackAside: document.querySelector("#feedback-aside"),
+    feedbackResource: document.querySelector("#feedback-resource"),
     feedbackProof: document.querySelector("#feedback-proof"),
     feedbackProofImage: document.querySelector("#feedback-proof-image"),
     feedbackProofCaption: document.querySelector("#feedback-proof-caption"),
@@ -84,6 +85,7 @@
     elements.questionTitle.textContent = question.question;
     elements.feedback.hidden = true;
     elements.feedbackAside.hidden = true;
+    elements.feedbackResource.hidden = true;
     elements.feedbackProof.hidden = true;
     elements.answerList.replaceChildren();
 
@@ -120,6 +122,11 @@
     elements.feedbackCopy.textContent = question.explanation;
     elements.feedbackAside.textContent = question.feedbackAside || "";
     elements.feedbackAside.hidden = !question.feedbackAside;
+    if (question.resource) {
+      elements.feedbackResource.href = question.resource.url;
+      elements.feedbackResource.textContent = question.resource.label;
+      elements.feedbackResource.hidden = false;
+    }
     if (question.proofImage) {
       elements.feedbackProofImage.src = question.proofImage.src;
       elements.feedbackProofImage.alt = question.proofImage.alt;

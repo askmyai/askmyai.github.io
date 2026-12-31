@@ -29,7 +29,6 @@ window.QUIZ_DATA = {
     rag: "How retrieval-augmented generation grounds answers in supplied sources",
     agents: "What tool-calling agents can do—and why permission boundaries matter",
     multimodal: "How multimodal systems process combinations of text, images, and audio",
-    limitations: "When AI is a poor fit and how to verify its outputs",
     hallucinations: "Why hallucinations happen and why confident language is not evidence",
     bias: "How training data and system design can shape biased outputs",
     verification: "Practical ways to verify AI-generated claims against reliable evidence",
@@ -51,6 +50,18 @@ window.QUIZ_DATA = {
         caption: "Sam Altman announced ChatGPT on November 30, 2022."
       },
       wrong: ["Too early. ChatGPT launched in 2022. LLMs were already around.", "Not quite—ChatGPT's public launch was in 2022.", "Correct. ChatGPT launched on November 30, 2022.", "A year late. ChatGPT launched in 2022."]
+    },
+    {
+      dimension: "conceptual", topic: "tokens", kicker: "WORDS? TOO CONVENIENT.",
+      question: "LLMs don't read text like you do... so what is a token?",
+      answers: ["Always one complete word, exactly as you typed it.", "A chunk of text—often a word, part of a word, or punctuation.", "A single letter, because computers only understand characters.", "A unit of meaning that never changes between models."],
+      correct: 1,
+      explanation: "Tokens are the chunks a model processes. A token might be a whole word, part of a word, punctuation, or other text—and tokenizers vary by model.",
+      resource: {
+        url: "https://developers.openai.com/api/docs/tokenizer",
+        label: "Check OpenAI's online tokenizer. It slices words into suspiciously tiny bits."
+      },
+      wrong: ["Dictionary words are cute, but tokenizers slice them up.", "Exactly. A token can be a word, part of one, or even punctuation.", "Some systems can use character-level tokens, but LLM tokenizers usually use larger chunks.", "Tokenizers differ between models, so tokens aren't universal units of meaning."]
     },
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
@@ -131,14 +142,6 @@ window.QUIZ_DATA = {
       correct: 0,
       explanation: "Multimodal models work with multiple data types, such as text, images, or audio. The supported inputs and outputs—and reliability for each—vary by system and task.",
       wrong: ["That’s it: more than one modality, such as text and images.", "That’s distributed computing, not what multimodal means.", "A surprisingly normal subscription plan, but not a model capability.", "Support does not mean equal performance. Always test the specific task."]
-    },
-    {
-      dimension: "practical", topic: "limitations", kicker: "THE BEST TOOL IS SOMETIMES NO TOOL.",
-      question: "When is an AI assistant a poor choice as the final decision-maker?",
-      answers: ["When the decision is high-stakes and requires verified, accountable judgment.", "When you want help brainstorming party themes.", "When you need to summarize a short draft you can check.", "When the task is repetitive and a human can review the output."],
-      correct: 0,
-      explanation: "For consequential decisions—medical, legal, financial, hiring, or safety-critical—AI output should not replace qualified, accountable human judgment and verified evidence.",
-      wrong: ["Right. High stakes need accountable expertise and evidence, not just plausible prose.", "A robot can absolutely help name a very niche party.", "If you can verify it, summarizing a draft can be a sensible use.", "Repetitive tasks can be a good fit when humans retain useful oversight."]
     },
     {
       dimension: "critical", topic: "hallucinations", kicker: "SOUNDS LEGIT. IS LEGIT. TWO DIFFERENT THINGS.",
