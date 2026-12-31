@@ -21,7 +21,6 @@ window.QUIZ_DATA = {
   recommendations: {
     tokens: "How tokenization changes what a model reads and writes",
     embeddings: "How embeddings represent relationships between pieces of information",
-    attention: "How transformer attention connects context across a sequence",
     training: "The difference between pre-training, fine-tuning, training, and inference",
     prediction: "Why next-token prediction can produce fluent answers without fact-checking",
     context: "Context windows: what fits, what gets missed, and why longer is not always better",
@@ -72,12 +71,12 @@ window.QUIZ_DATA = {
       wrong: ["Embeddings are representations, not a privacy feature. Please do not ship secrets on that assumption.", "Exactly. Related concepts can end up closer together in the learned vector space.", "Nope. A vector representation is not a verbatim archive or guaranteed lookup table.", "A distance in embedding space is not a confidence score or truth detector."]
     },
     {
-      dimension: "conceptual", topic: "attention", kicker: "THE “TRANSFORMER” ISN’T A ROBOT IN DISGUISE.",
-      question: "In a transformer, what is attention mainly doing?",
-      answers: ["Deciding which other tokens are relevant when processing a token.", "Checking every claim against the live internet.", "Giving the model human-like focus and conscious understanding.", "Choosing the most popular answer from a group of models."],
+      dimension: "conceptual", topic: "training", kicker: "PRE-TRAINING FROM SCRATCH COSTS. FINE-TUNING BUILDS.",
+      question: "Training a frontier-scale LLM from scratch can require massive datasets, specialized infrastructure, thousands of GPU-hours, and a serious budget. So what's the difference between pre-training and fine-tuning?",
+      answers: ["Pre-training learns broad patterns from large datasets; fine-tuning further adapts an already pre-trained model for a narrower task or behavior.", "Pre-training adapts a model to one narrow task; fine-tuning trains a new model from scratch on broad data.", "Pre-training retrieves documents at answer time; fine-tuning expands the model's context window.", "Pre-training teaches grammar; fine-tuning guarantees factual answers."],
       correct: 0,
-      explanation: "Attention lets a transformer weigh relationships between tokens in context. It helps the model build contextual representations; it does not browse the web or imply conscious understanding.",
-      wrong: ["Yes. Attention helps the model relate different parts of the input.", "Would be useful! Standard attention does not fact-check or browse.", "The name is a technical metaphor, not evidence of a tiny conscious mind.", "That would be an ensemble, not the attention mechanism."]
+      explanation: "Pre-training learns broad patterns from data and creates the starting model. Fine-tuning continues from those pre-trained weights using more targeted data or objectives. The huge compute bill is for frontier-scale training from scratch—not every model or fine-tune.",
+      wrong: ["Exactly. Fine-tuning starts from a pre-trained model and adapts it further.", "That's backwards: fine-tuning builds on the pre-trained model; it doesn't train a new one from scratch.", "Retrieval and context windows are different techniques, not pre-training or fine-tuning.", "Neither stage guarantees factual answers; fine-tuning does not install a truth detector."]
     },
     {
       dimension: "conceptual", topic: "training", kicker: "LEARNING MODE ≠ ANSWERING MODE.",
