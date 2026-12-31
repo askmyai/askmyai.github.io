@@ -117,7 +117,7 @@ window.QUIZ_DATA = {
     {
       dimension: "practical", topic: "rag", kicker: "GIVE THE MODEL SOURCES. KEEP YOUR RECEIPTS.",
       question: "What is retrieval-augmented generation (RAG) for?",
-      answers: ["Making the model’s training run finish faster.", "Finding relevant external material and supplying it as context for a generated answer.", "Making an AI-generated answer legally authoritative.", "Fine-tuning the model every time a user asks something."],
+      answers: ["A fine-tuning technique that injects external knowledge into the model's weights.", "Architecture that allows an LLM to use external knowledge at inference time, without retraining or fine-tuning the model.", "Making an AI-generated answer legally authoritative.", "A protocol that allows LLMs to connect directly to external tools and databases."],
       correct: 1,
       explanation: "RAG retrieves relevant material—such as passages from a document collection—and places it in the model’s context for generation. Retrieval can help ground answers, but sources can still be incomplete, irrelevant, or misrepresented.",
       wrong: ["RAG adds a retrieval step at answer time; it is not a training speed hack.", "Exactly. Retrieve useful evidence, then generate with that evidence in context.", "Citations are not a magic authority stamp. Check the source and the claim.", "RAG retrieves at answer time; fine-tuning updates model parameters."]
