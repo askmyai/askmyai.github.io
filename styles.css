@@ -241,7 +241,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 @media (max-width: 640px) {
   .topbar { height: 64px; padding: 0 19px; }
   .topbar-meta { display: none; }
-  .topbar-link { font-size: 8px; }
+  .topbar-link { font-size: 9px; }
   .intro-view { min-height: 685px; padding: 70px 22px 115px; }
   .hero-copy { width: 100%; }
   h1 { font-size: clamp(100px, 28vw, 155px); }
@@ -263,31 +263,34 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
   .side-doodle { display: none; }
   .question-main h2 { margin-bottom: 22px; font-size: 30px; }
   .answer-option { min-height: 56px; padding: 11px; gap: 11px; }
-  .answer-text { font-size: 12px; }
+  .answer-text { font-size: 14px; }
   .feedback-panel { padding: 15px 13px; }
   .feedback-heading { flex-wrap: wrap; }
   .feedback-reaction { flex-basis: 100%; margin-left: 25px; text-align: left; }
-  .quiz-footer { gap: 15px; font-size: 7px; line-height: 1.5; }
+  .quiz-footer { gap: 15px; font-size: 9px; line-height: 1.5; }
   .quiz-footer span { max-width: 48%; }
   .results-topline { margin-bottom: 29px; }
-  .result-id { font-size: 7px; text-align: right; }
+  .result-id { font-size: 8px; text-align: right; }
   .result-hero { grid-template-columns: 112px 1fr; gap: 20px; padding-bottom: 27px; }
   .grade-lockup { width: 108px; height: 108px; }
   .grade-lockup::before { inset: 6px; }
   .grade-lockup::after { inset: -5px; }
-  .grade-label, .grade-out-of { font-size: 5px; }
+  .grade-label, .grade-out-of { font-size: 7px; }
   .grade-number { font-size: 59px; }
   .result-headline h1 { margin: 11px 0 7px; font-size: 35px; }
   .result-headline > p:not(.result-score-label):not(.gate-note) { font-size: 11px; }
-  .result-score-label { font-size: 7px; }
+  .result-score-label { font-size: 8px; }
   .result-score-label span { font-size: 9px; }
   .gate-note { font-size: 8px; }
   .results-grid { grid-template-columns: 1fr; gap: 30px; padding: 27px 0; }
+  .dimension-score-heading { font-size: 10px; }
   .personal-feedback > p { min-height: auto; }
   .grade-rules { grid-template-columns: repeat(2, 1fr); }
+  .grade-rules span { font-size: 10px; }
   .result-actions { align-items: stretch; flex-direction: column; }
   .result-actions .button { width: 100%; }
   .retake-button { margin: 6px 0 0; padding: 10px 0; text-align: left; }
+  .result-disclaimer { font-size: 10px; }
   .site-footer { min-height: 60px; gap: 12px; font-size: 7px; }
   .site-footer > span { display: none; }
   .site-footer > a:last-child { margin-left: auto; }
