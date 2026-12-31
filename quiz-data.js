@@ -1,8 +1,7 @@
 window.QUIZ_DATA = {
   dimensions: {
-    conceptual: { label: "Conceptual knowledge", shortLabel: "CONCEPTUAL", weight: 0.4, color: "var(--acid)" },
-    practical: { label: "Practical knowledge", shortLabel: "PRACTICAL", weight: 0.3, color: "var(--purple)" },
-    critical: { label: "Critical thinking", shortLabel: "CRITICAL THINKING", weight: 0.3, color: "var(--orange)" }
+    conceptual: { label: "Conceptual knowledge", shortLabel: "CONCEPTUAL", weight: 0.6, color: "var(--acid)" },
+    practical: { label: "Practical knowledge", shortLabel: "PRACTICAL", weight: 0.4, color: "var(--purple)" }
   },
   grades: {
     1: { title: "AI Tourist", description: "You’ve seen the landmarks. Maybe even asked a chatbot for directions. The machinery behind the magic? Still a little mysterious." },
@@ -24,14 +23,9 @@ window.QUIZ_DATA = {
     "model-size": "How parameter count relates to model size—and why it doesn't tell the whole capability story",
     training: "The difference between pre-training, fine-tuning, training, and inference",
     prediction: "Why next-token prediction can produce fluent answers without fact-checking",
-    context: "Context windows: what fits, what gets missed, and why longer is not always better",
     rag: "How retrieval-augmented generation grounds answers in supplied sources",
     agents: "What tool-calling agents can do—and why permission boundaries matter",
     multimodal: "How multimodal systems process combinations of text, images, and audio",
-    hallucinations: "Why hallucinations happen and why confident language is not evidence",
-    bias: "How training data and system design can shape biased outputs",
-    verification: "Practical ways to verify AI-generated claims against reliable evidence",
-    reliability: "How to evaluate model reliability, uncertainty, and error costs",
     throughput: "Why tokens per second measures output speed, not comprehension or reasoning",
     "llm-history": "How language models developed before ChatGPT brought them into the mainstream",
     advanced: "Advanced challenge: design evaluations that expose failure modes, test source grounding, and measure when a model should abstain."
@@ -113,12 +107,12 @@ window.QUIZ_DATA = {
       wrong: ["Fast output isn't evidence that the model understands information faster than a person.", "Right: this compares text generation speed with human reading speed.", "Tokens per second counts generated tokens, not how much information is processed or understood.", "LLMs still process their context; fast output doesn't mean they're skipping it."]
     },
     {
-      dimension: "practical", topic: "context", kicker: "YES, THERE IS A “TOO MUCH INFORMATION.”",
-      question: "A model has a large context window. What does that guarantee?",
-      answers: ["It can accept more input at once, within its token limit.", "It will accurately remember every detail forever.", "It will use every part of a long prompt equally well.", "It can access the whole internet."],
-      correct: 0,
-      explanation: "A context window limits how many tokens the model can process in one interaction. Larger windows allow more input, but do not guarantee perfect recall, equal attention to every detail, persistent memory, or internet access.",
-      wrong: ["Correct. A context window is a capacity limit, not a memory superpower.", "The context is not permanent memory. New chats may start fresh.", "Important details can still be overlooked, especially in long inputs.", "A window measures context size, not whether browsing is available."]
+      dimension: "practical", topic: "agents", kicker: "AN AGENT IS A SYSTEM, NOT A MODEL INSTALLER.",
+      question: "Everyone's talking about AI agents. But does turning an LLM into an agent mean installing another model or a separate AI application?",
+      answers: ["Yes. An agent needs a separate orchestration model to supervise the primary LLM.", "No. An agent is an LLM configured with instructions, tools, and a control loop that allows it to perform tasks and take actions.", "No. Any LLM with access to a sufficiently detailed prompt can be considered an agent.", "No. Any LLM automatically becomes an agent as soon as you send it a prompt."],
+      correct: 1,
+      explanation: "An agent is usually an application or system pattern around a model: it may give the model tools and instructions, then run a control loop to act on results. It can reuse an existing model and live inside an existing product. The exact architecture varies.",
+      wrong: ["Not necessarily. Many agents call an existing hosted model rather than installing another one.", "Right. Agent behavior comes from the surrounding system, tools, and control flow—not inherently from a separate model or app.", "A supervising model can be used, but it isn't a requirement for an agent.", "A plain prompt-and-response call isn't automatically an agent; tool use and orchestration are typical agent features."]
     },
     {
       dimension: "practical", topic: "rag", kicker: "GIVE THE MODEL SOURCES. KEEP YOUR RECEIPTS.",
@@ -144,37 +138,5 @@ window.QUIZ_DATA = {
       explanation: "Multimodal models work with multiple data types, such as text, images, or audio. The supported inputs and outputs—and reliability for each—vary by system and task.",
       wrong: ["That’s it: more than one modality, such as text and images.", "That’s distributed computing, not what multimodal means.", "A surprisingly normal subscription plan, but not a model capability.", "Support does not mean equal performance. Always test the specific task."]
     },
-    {
-      dimension: "critical", topic: "hallucinations", kicker: "SOUNDS LEGIT. IS LEGIT. TWO DIFFERENT THINGS.",
-      question: "An AI cites a convincing-looking academic paper. What’s your next move?",
-      answers: ["Trust it if the citation format is correct.", "Verify that the paper exists and supports the specific claim.", "Ask the same model whether it made the citation up.", "Assume peer review means the AI’s summary is accurate."],
-      correct: 1,
-      explanation: "Models can produce fabricated or inaccurate citations. Look up the source using a reliable index, then check that it actually supports the specific claim being made.",
-      wrong: ["Punctuation is not peer review. Check that the source exists and says what the answer claims.", "Yes: verify both existence and relevance at the original source.", "A second answer from the same model is not independent verification.", "A real paper can still be misquoted, misrepresented, or irrelevant."]
-    },
-    {
-      dimension: "critical", topic: "bias", kicker: "“THE DATA SAID SO” ISN’T A NEUTRALITY CERTIFICATE.",
-      question: "Why can an AI model produce biased results?",
-      answers: ["Its data, design choices, and evaluation can reflect or amplify existing bias.", "Math automatically removes human bias from its inputs.", "Bias only appears if someone explicitly tells the model to be biased.", "A sufficiently large model has seen enough data to become neutral."],
-      correct: 0,
-      explanation: "Bias can enter through training data, labels, objectives, product design, and deployment context. Scale or mathematical form alone does not guarantee fairness.",
-      wrong: ["Exactly. Bias can come from data, design, measurement, and use—not only malicious instructions.", "Mathematics does not magically cleanse biased or incomplete inputs.", "Unintended bias can emerge without anyone explicitly requesting it.", "More data can also mean more examples of harmful or skewed patterns."]
-    },
-    {
-      dimension: "critical", topic: "verification", kicker: "A FLUENT SENTENCE IS NOT A SOURCE.",
-      question: "A chatbot gives a confident answer about a rule that changed last month. What’s the most sensible response?",
-      answers: ["Treat confidence as a useful measure of freshness.", "Check a current, authoritative source; use browsing only if the system actually has it.", "Regenerate until the answer sounds less uncertain.", "Assume it knows because the rule existed in its training data."],
-      correct: 1,
-      explanation: "A model’s confident tone is not a reliable signal of accuracy or recency. Check a current authoritative source; browsing must be available and its sources still need verification.",
-      wrong: ["Tone is not a timestamp. Confidence can stay high while facts get stale.", "Exactly. Check a current source; “it searched” still doesn’t mean “it’s right.”", "A more hesitant-sounding guess is still a guess.", "Training data may be out of date, and learned text is not a live rulebook."]
-    },
-    {
-      dimension: "critical", topic: "reliability", kicker: "EVALUATE THE CLAIM, NOT THE AESTHETICS.",
-      question: "An AI summarizes a report you provided. What is the strongest quick quality check?",
-      answers: ["Check whether the summary is shorter and smoother than the report.", "Compare important claims and numbers with the original report.", "Ask the same model to rate its own summary.", "See whether the summary uses technical language."],
-      correct: 1,
-      explanation: "Compare the claims that matter—especially figures, caveats, and conclusions—with the source document. Polished prose or self-ratings do not establish faithful summarization.",
-      wrong: ["Smooth and short can still mean “quietly omitted the crucial caveat.”", "Yes. Verify key details against the source, especially facts and caveats.", "Self-grading is not an independent check. Nice try, though.", "Jargon can decorate an error just as well as it decorates the truth."]
-    }
   ]
 };

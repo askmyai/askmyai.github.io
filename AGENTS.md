@@ -12,8 +12,9 @@
 - Each question's `answers` and `wrong` arrays must have the same number of entries. `correct` is a zero-based index into `answers`.
 - Every question `topic` must have a corresponding entry in `recommendations`.
 - Optional question fields such as `feedbackAside`, `resource`, and `proofImage` render in the feedback panel. Keep asset paths relative to the site root.
-- Preserve the three scoring weights (conceptual 40%, practical 30%, critical thinking 30%) and the competency gates in `gradeThresholds` unless the task explicitly changes them.
-- When the question count changes, update the manually rendered count and progress defaults in `index.html`; runtime progress is derived from the data.
+- Keep scoring weights in `quiz-data.js` synchronized with the dimensions actually represented by active questions; weights should total 100%.
+- Keep grade thresholds in `gradeThresholds` transparent and ensure every scored dimension has questions.
+- When the question count or scoring dimensions change, update the manually rendered counts, progress defaults, and rubric copy in `index.html`, plus shared-report and scorecard rendering in `app.js`; runtime quiz progress is derived from the data.
 
 ## UI and accessibility
 

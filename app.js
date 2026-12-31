@@ -187,11 +187,11 @@
     elements.resultId.textContent = sharedScores ? "LLM/BS — SHARED FIELD REPORT" : `LLM/BS — FIELD REPORT ${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
     elements.gateNote.textContent = grade < 5 && scores.overall >= 90
       ? `Your overall score qualifies for ${grade < 4 ? "a high grade" : "grade 5"}, but at least one dimension is below the minimum competency threshold for the next level.`
-      : `Your grade reflects your weighted score and minimum competency across all three dimensions.`;
+      : `Your grade reflects your weighted score and minimum competency across both dimensions.`;
     elements.personalized.textContent = lowestScore === scores.dimensions[strongest]
       ? lowestScore === 100
-        ? "A clean sweep: 100% across all three dimensions. You’ve earned the bragging rights—now try designing an evaluation that can catch a model bluffing."
-        : `Your results are evenly balanced at ${lowestScore}% across all three dimensions. Keep building depth across the board with real examples and verified sources.`
+        ? "A clean sweep: 100% across both dimensions. You’ve earned the bragging rights—now try designing an evaluation that can catch a model bluffing."
+        : `Your results are evenly balanced at ${lowestScore}% across both dimensions. Keep building depth across the board with real examples and verified sources.`
       : `${data.dimensions[strongest].label} is your strongest dimension at ${scores.dimensions[strongest]}%. ${data.dimensions[weakest].label} is your best opportunity to level up at ${lowestScore}%.`;
     elements.dimensionScores.replaceChildren();
     labels.forEach((key) => {
@@ -213,9 +213,7 @@
       .slice(0, 3)
       .map(([topic]) => data.recommendations[topic]);
     if (recommendations.length === 0) {
-      recommendations.push(sharedScores
-        ? `Keep sharpening your ${data.dimensions[weakest].label.toLowerCase()} skills with real-world examples and reliable sources.`
-        : data.recommendations.advanced);
+      recommendations.push(data.recommendations.advanced);
     }
     recommendations.forEach((recommendation) => {
       const item = document.createElement("li");
@@ -224,8 +222,8 @@
     });
 
     elements.disclaimer.textContent = sharedScores
-      ? "This is a shared score snapshot, not a verified credential. Take the quiz yourself to get your own report."
-      : "A tiny internet quiz, not a professional qualification. Your score is saved nowhere unless you choose to share it.";
+      ? "This shared snapshot scores conceptual and practical knowledge; critical thinking isn't scored separately. It is not a verified credential. Take the quiz yourself to get your own report."
+      : "This 12-question cut scores conceptual and practical knowledge; critical thinking isn't scored separately. A tiny internet quiz, not a professional qualification. Your score is saved nowhere unless you choose to share it.";
     elements.retake.textContent = sharedScores ? "↻ TAKE THE QUIZ YOURSELF" : "↻ TAKE IT AGAIN";
     updateShareLink(grade, scores);
     setView("results");
@@ -251,11 +249,7 @@
       const value = Number(params.get(key));
       return Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 0;
     };
-    const dimensions = {
-      conceptual: parseScore("conceptual"),
-      practical: parseScore("practical"),
-      critical: parseScore("critical")
-    };
+    const dimensions = Object.fromEntries(Object.keys(data.dimensions).map((key) => [key, parseScore(key)]));
     const overall = Math.round(Object.entries(dimensions).reduce((score, [key, value]) => score + value * data.dimensions[key].weight, 0));
     showResults({ dimensions, overall });
     return true;
@@ -316,17 +310,16 @@
     wrapCanvasText(context, elements.description.textContent, 392, 329, 700, 29, 3);
     context.fillStyle = "#85857c";
     context.font = "500 12px 'SFMono-Regular', Consolas, monospace";
-    context.fillText("CONCEPTUAL", 395, 468);
-    context.fillText("PRACTICAL", 644, 468);
-    context.fillText("CRITICAL THINKING", 870, 468);
-    const dimensionKeys = ["conceptual", "practical", "critical"];
-    const barX = [395, 644, 870];
+    const dimensionKeys = Object.keys(data.dimensions);
+    const barX = [395, 720];
     dimensionKeys.forEach((key, index) => {
+      const dimension = data.dimensions[key];
       const score = Number.parseInt(document.querySelectorAll(".dimension-score-heading strong")[index].textContent, 10);
       context.fillStyle = "#302f29";
-      context.fillRect(barX[index], 485, index === 2 ? 260 : 205, 9);
-      context.fillStyle = key === "conceptual" ? "#caff38" : key === "practical" ? "#b59bff" : "#ff875e";
-      context.fillRect(barX[index], 485, (index === 2 ? 260 : 205) * score / 100, 9);
+      context.fillText(dimension.shortLabel, barX[index], 468);
+      context.fillRect(barX[index], 485, 260, 9);
+      context.fillStyle = key === "conceptual" ? "#caff38" : "#b59bff";
+      context.fillRect(barX[index], 485, 260 * score / 100, 9);
       context.fillStyle = "#f0efe8";
       context.font = "700 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       context.fillText(`${score}%`, barX[index], 524);
