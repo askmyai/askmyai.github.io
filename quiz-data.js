@@ -21,6 +21,7 @@ window.QUIZ_DATA = {
   recommendations: {
     tokens: "How tokenization changes what a model reads and writes",
     embeddings: "How embeddings represent relationships between pieces of information",
+    "model-size": "How parameter count relates to model size—and why it doesn't tell the whole capability story",
     training: "The difference between pre-training, fine-tuning, training, and inference",
     prediction: "Why next-token prediction can produce fluent answers without fact-checking",
     context: "Context windows: what fits, what gets missed, and why longer is not always better",
@@ -87,12 +88,12 @@ window.QUIZ_DATA = {
       wrong: ["Both involve machines, and people can be involved in preparing data or evaluating either stage.", "That’s the distinction. Inference is the model doing its job, not learning from your chat.", "Inference runs the learned model; it is not a guaranteed search of its training set.", "Different processes, different compute bills."]
     },
     {
-      dimension: "conceptual", topic: "training", kicker: "A LITTLE MORE NUANCE, PLEASE.",
-      question: "A model is fine-tuned on examples of helpful customer-support replies. What does that usually mean?",
-      answers: ["It gets a fresh set of examples and its behavior is further adjusted.", "It deletes its pre-training and learns only those examples.", "It searches the examples as a database every time it answers.", "It becomes incapable of making things up."],
+      dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE. SO ARE BIG NUMBERS.",
+      question: "SLMs and LLMs differ in several ways, but let's talk model size. Roughly how many parameters would you expect in an SLM compared to a typical large LLM?",
+      answers: ["An SLM is often around 1–10 billion parameters; a large LLM is often tens to hundreds of billions, though the labels have no fixed cutoff.", "An SLM usually has fewer than 1,000 parameters; a large LLM has around 10,000.", "SLMs and large LLMs usually have the same number of parameters; only their training data differs.", "SLMs use fewer tokens but have the same number of parameters."],
       correct: 0,
-      explanation: "Fine-tuning further adjusts a pre-trained model, often using a narrower dataset or objective. It does not automatically replace all prior learning, add a live lookup step, or eliminate errors.",
-      wrong: ["Right. Fine-tuning adapts a model that has already been pre-trained.", "Fine-tuning normally builds on the pre-trained model; it doesn’t erase it.", "That describes retrieval, not what fine-tuning alone does.", "If only. Fine-tuning can improve behavior, not guarantee truth."]
+      explanation: "Many models marketed as small have roughly 1–10 billion parameters, while large models can have tens or hundreds of billions. But SLM and LLM are fuzzy labels, not standardized parameter thresholds—and parameter count alone doesn't determine capability.",
+      wrong: ["That's the rough scale: SLMs are often in the low billions; large LLMs can reach tens or hundreds of billions. The boundary isn't standardized.", "That is far too small: modern language models commonly have millions to billions of parameters.", "Their sizes often differ substantially, although model size isn't the only difference.", "The labels refer roughly to scale; an SLM isn't defined as having more parameters."]
     },
     {
       dimension: "conceptual", topic: "prediction", kicker: "PREDICTION ≠ KNOWING.",
