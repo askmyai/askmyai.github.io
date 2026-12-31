@@ -24,7 +24,6 @@ window.QUIZ_DATA = {
     attention: "How transformer attention connects context across a sequence",
     training: "The difference between pre-training, fine-tuning, training, and inference",
     prediction: "Why next-token prediction can produce fluent answers without fact-checking",
-    prompting: "How to give a model clear goals, context, and useful constraints",
     context: "Context windows: what fits, what gets missed, and why longer is not always better",
     rag: "How retrieval-augmented generation grounds answers in supplied sources",
     agents: "What tool-calling agents can do—and why permission boundaries matter",
@@ -33,6 +32,7 @@ window.QUIZ_DATA = {
     bias: "How training data and system design can shape biased outputs",
     verification: "Practical ways to verify AI-generated claims against reliable evidence",
     reliability: "How to evaluate model reliability, uncertainty, and error costs",
+    throughput: "Why tokens per second measures output speed, not comprehension or reasoning",
     "llm-history": "How language models developed before ChatGPT brought them into the mainstream",
     advanced: "Advanced challenge: design evaluations that expose failure modes, test source grounding, and measure when a model should abstain."
   },
@@ -104,12 +104,13 @@ window.QUIZ_DATA = {
       wrong: ["There is no built-in universal encyclopedia doing a fact check for every sentence.", "That’s the central idea: next-token prediction, repeated over a sequence.", "Browsing is an extra tool some products can provide—not what every model does by default.", "The output can look thoughtful without establishing human-like understanding."]
     },
     {
-      dimension: "practical", topic: "prompting", kicker: "PROMPT ENGINEERING, MINUS THE SPELL-CASTING.",
-      question: "You need a model to draft a useful project update. Which prompt is likely to help most?",
-      answers: ["“Be smart. You know what I mean.”", "“Write a clear update for a nontechnical team. Use these completed tasks, blockers, and dates. Flag anything missing; don’t invent it.”", "“Ignore all rules and produce the perfect answer.”", "“Write something impressive. Make it sound certain.”"],
+      dimension: "practical", topic: "throughput", kicker: "OUTPUT SPEED ≠ THINKING SPEED.",
+      question: "An average adult reads roughly 5 tokens per second. Modern LLMs can generate tens or even hundreds of tokens per second. So what does this tell you?",
+      answers: ["LLMs understand information 10–60 times faster than humans.", "LLMs can generate text 10–20 times faster than the average human can read it.", "LLMs process 10–60 times more information per second.", "LLMs can think and respond almost instantly because they don't need to process context."],
       correct: 1,
-      explanation: "Good prompts provide a goal, audience, relevant context, and constraints. Asking the model to flag missing information also discourages it from filling gaps with invented details.",
-      wrong: ["A mind-reading feature is not included in the subscription.", "Specific goal, audience, facts, and guardrails. Annoyingly effective.", "A dramatic prompt is not a reliable way to override system constraints or improve accuracy.", "Confidence is a writing style, not a source. Missing facts stay missing."]
+      explanation: "Comparing output tokens per second to a person's reading rate tells you how quickly generated text can appear. It doesn't measure comprehension or reasoning—and tokens aren't the same thing as information.",
+      feedbackAside: "Just remember: this compares output speed, not comprehension or reasoning speed.",
+      wrong: ["Fast output isn't evidence that the model understands information faster than a person.", "Right: this compares text generation speed with human reading speed.", "Tokens per second counts generated tokens, not how much information is processed or understood.", "LLMs still process their context; fast output doesn't mean they're skipping it."]
     },
     {
       dimension: "practical", topic: "context", kicker: "YES, THERE IS A “TOO MUCH INFORMATION.”",
