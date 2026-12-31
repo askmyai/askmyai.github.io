@@ -84,11 +84,11 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE. SO ARE BIG NUMBERS.",
-      question: "SLMs and LLMs differ in several ways, but let's talk model size. Roughly how many parameters would you expect in an SLM compared to a typical large LLM?",
-      answers: ["An SLM is often around 1–10 billion parameters; a large LLM is often tens to hundreds of billions, though the labels have no fixed cutoff.", "An SLM usually has fewer than 1,000 parameters; a large LLM has around 10,000.", "SLMs and large LLMs usually have the same number of parameters; only their training data differs.", "SLMs use fewer tokens but have the same number of parameters."],
+      question: "How big are language models, really? Let's compare parameter counts. Which statement is closest to reality?",
+      answers: ["Small language models often have around 1–10 billion parameters; large LLMs can have tens or hundreds of billions.", "Small language models have thousands of parameters; large LLMs have millions.", "Most language models have roughly the same number of parameters. Their capabilities mainly depend on training data.", "LLMs typically start at one trillion parameters. Anything smaller is an SLM."],
       correct: 0,
-      explanation: "Many models marketed as small have roughly 1–10 billion parameters, while large models can have tens or hundreds of billions. But SLM and LLM are fuzzy labels, not standardized parameter thresholds—and parameter count alone doesn't determine capability.",
-      wrong: ["That's the rough scale: SLMs are often in the low billions; large LLMs can reach tens or hundreds of billions. The boundary isn't standardized.", "That is far too small: modern language models commonly have millions to billions of parameters.", "Their sizes often differ substantially, although model size isn't the only difference.", "The labels refer roughly to scale; an SLM isn't defined as having more parameters."]
+      explanation: "That's the rough scale: small language models are often in the low billions, while large LLMs can have tens or hundreds of billions. The labels aren't standardized cutoffs, though, and parameter count alone doesn't determine a model's capabilities.",
+      wrong: ["Exactly. It's a rough comparison, not a standardized boundary between SLMs and LLMs.", "Those counts are far too low; modern language models commonly have billions of parameters.", "Model sizes vary widely. Training data matters, but it isn't the only factor behind capability.", "A trillion parameters is not a minimum for being an LLM; the SLM/LLM labels have no fixed cutoff."]
     },
     {
       dimension: "conceptual", topic: "prediction", kicker: "PREDICTION ≠ KNOWING.",
@@ -103,8 +103,8 @@ window.QUIZ_DATA = {
       question: "An average adult reads roughly 5 tokens per second. An LLM can generate 100+ tokens per second. So, what's the catch when you're vibe coding?",
       answers: ["You can review AI-generated code at roughly 100 tokens per second too.", "AI can generate 100+ tokens per second, while you can only read around 5. That's a 20× speed gap.", "AI generates code 20× faster because it understands languages better.", "Generating 100 tokens per second means the AI can process 20× more information than a human."],
       correct: 1,
-      explanation: "At those rough rates, an LLM can produce code about 20 times faster than a person can read it. That gap can make careful review the bottleneck; output speed doesn't prove understanding, correctness, or faster human review.",
-      feedbackAside: "The AI can flood you with code faster than you can inspect it. That's not the same as your review magically speeding up.",
+      explanation: "That's a serious speed mismatch. AI can generate code roughly 20× faster than you can read it. And reading is just step one—you still need to understand, review, test, and debug it. Welcome to cognitive overload.",
+      feedbackAside: "The AI's done typing. Congratulations: you're now the bottleneck.",
       wrong: ["The model's output speed doesn't make your reading or review speed any faster.", "Right: roughly 100 generated tokens versus 5 read tokens per second is a 20× output-to-reading speed gap.", "Generation speed doesn't show that a model understands programming languages better.", "Tokens per second measures token output, not how much information the model processes."]
     },
     {
