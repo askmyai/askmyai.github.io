@@ -25,6 +25,7 @@ window.QUIZ_DATA = {
     prediction: "Why next-token prediction can produce fluent answers without fact-checking",
     rag: "How retrieval-augmented generation grounds answers in supplied sources",
     agents: "What tool-calling agents can do—and why permission boundaries matter",
+    "open-weights": "What open-weight means—and how model licenses, training data, and deployment responsibilities differ",
     multimodal: "How multimodal systems process combinations of text, images, and audio",
     throughput: "Why tokens per second measures output speed, not comprehension or reasoning",
     "llm-history": "How language models developed before ChatGPT brought them into the mainstream",
@@ -123,12 +124,12 @@ window.QUIZ_DATA = {
       wrong: ["RAG adds a retrieval step at answer time; it is not a training speed hack.", "Exactly. Retrieve useful evidence, then generate with that evidence in context.", "Citations are not a magic authority stamp. Check the source and the claim.", "RAG retrieves at answer time; fine-tuning updates model parameters."]
     },
     {
-      dimension: "practical", topic: "agents", kicker: "AN AGENT WITH PERMISSIONS IS STILL A SOFTWARE SYSTEM.",
-      question: "An AI agent can use tools to book meetings. What should you care about most?",
-      answers: ["Whether it has clear permissions, confirmation steps, and a way to inspect actions.", "Whether its chat bubbles look friendly.", "Whether it uses the word “agent” in its product name.", "Nothing: tool calls are just text, so they cannot change anything."],
+      dimension: "practical", topic: "open-weights", kicker: "OPEN WEIGHTS ≠ OPEN EVERYTHING.",
+      question: "A model's weights are available to download. What does “open-weight” tell you—and what doesn't it guarantee?",
+      answers: ["You can access the model's learned parameters, but its code, training data, and usage rights depend on what's released and its license.", "The source code, training data, and a license allowing any use are all automatically public.", "You can freely modify and use the model for any purpose, with no restrictions.", "The model is guaranteed to be safer and more accurate than closed models."],
       correct: 0,
-      explanation: "A tool-using agent can cause real side effects. Limit its permissions, require confirmation for consequential actions, and make tool activity inspectable. A polished chat interface is not a safety boundary.",
-      wrong: ["Yes. Actions need sensible permissions, oversight, and a clear audit trail.", "Friendly typography is lovely; it is not an access-control system.", "Marketing terminology cannot tell you what the system can actually do.", "Tool calls can send messages, change records, or spend money. Text with consequences."]
+      explanation: "Open-weight generally means the trained parameters are made available. It does not automatically make the training data or full source code public, and the license may limit how you can use or redistribute the model.",
+      wrong: ["Right. Weights may be downloadable, but code, data, and usage rights are separate questions.", "Not necessarily. Weights can be released without the training data or source code, and license terms vary.", "Check the specific license: open weights do not automatically mean unrestricted use.", "Availability says nothing by itself about safety or accuracy; evaluate the model for your use case."]
     },
     {
       dimension: "practical", topic: "multimodal", kicker: "MORE THAN A TEXT BOX. STILL NOT MAGIC.",
