@@ -438,6 +438,120 @@
       return;
     }
 
+    if (interaction.type === "training-inference") {
+      const demo = document.createElement("div");
+      demo.className = "training-inference-demo";
+      const heading = document.createElement("p");
+      heading.className = "training-demo-heading";
+      heading.textContent = interaction.title;
+      const controls = document.createElement("div");
+      controls.className = "training-mode-controls";
+      controls.setAttribute("role", "group");
+      controls.setAttribute("aria-label", "Choose model mode");
+      const modeButtons = new Map();
+      Object.entries(interaction.modes).forEach(([modeId, mode]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "training-mode-button";
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = mode.label;
+        modeButtons.set(modeId, button);
+        controls.append(button);
+      });
+
+      const diagram = document.createElement("div");
+      diagram.className = "training-inference-diagram";
+      const input = document.createElement("div");
+      input.className = "training-mode-io";
+      const inputLabel = document.createElement("span");
+      inputLabel.className = "training-mode-label";
+      inputLabel.textContent = "INPUT";
+      const inputValue = document.createElement("strong");
+      inputValue.className = "training-mode-value";
+      input.append(inputLabel, inputValue);
+
+      const inputArrow = document.createElement("span");
+      inputArrow.className = "training-flow-arrow";
+      inputArrow.setAttribute("aria-hidden", "true");
+      inputArrow.textContent = "→";
+
+      const parameterPanel = document.createElement("div");
+      parameterPanel.className = "training-parameter-panel";
+      const parameterHeading = document.createElement("span");
+      parameterHeading.className = "training-mode-label";
+      parameterHeading.textContent = "MODEL PARAMETERS";
+      const parameterList = document.createElement("div");
+      parameterList.className = "training-parameter-list";
+      const parameterValues = new Map();
+      interaction.parameters.forEach((parameter) => {
+        const item = document.createElement("div");
+        item.className = "training-parameter";
+        const name = document.createElement("span");
+        name.className = "training-parameter-name";
+        name.textContent = parameter.label;
+        const values = document.createElement("span");
+        values.className = "training-parameter-values";
+        const before = document.createElement("span");
+        before.className = "training-parameter-before";
+        before.textContent = parameter.before;
+        const arrow = document.createElement("span");
+        arrow.className = "training-parameter-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↓";
+        const after = document.createElement("span");
+        after.className = "training-parameter-after";
+        after.textContent = parameter.after;
+        values.append(before, arrow, after);
+        item.append(name, values);
+        parameterList.append(item);
+        parameterValues.set(parameter.label, { before, arrow });
+      });
+      const parameterStatus = document.createElement("span");
+      parameterStatus.className = "training-parameter-status";
+      parameterPanel.append(parameterHeading, parameterList, parameterStatus);
+
+      const outputArrow = document.createElement("span");
+      outputArrow.className = "training-flow-arrow";
+      outputArrow.setAttribute("aria-hidden", "true");
+      outputArrow.textContent = "→";
+
+      const output = document.createElement("div");
+      output.className = "training-mode-io";
+      const outputLabel = document.createElement("span");
+      outputLabel.className = "training-mode-label";
+      outputLabel.textContent = "OUTPUT";
+      const outputValue = document.createElement("strong");
+      outputValue.className = "training-mode-value";
+      output.append(outputLabel, outputValue);
+
+      diagram.append(input, inputArrow, parameterPanel, outputArrow, output);
+      const explanation = document.createElement("p");
+      explanation.className = "training-mode-explanation";
+      explanation.setAttribute("aria-live", "polite");
+
+      const setMode = (modeId) => {
+        const mode = interaction.modes[modeId];
+        const isTraining = modeId === "train";
+        demo.classList.toggle("is-inference", !isTraining);
+        modeButtons.forEach((button, id) => button.setAttribute("aria-pressed", String(id === modeId)));
+        inputValue.textContent = mode.input;
+        outputValue.textContent = mode.output;
+        parameterStatus.textContent = mode.parameterStatus;
+        explanation.textContent = mode.explanation;
+        parameterValues.forEach(({ before, arrow }) => {
+          before.hidden = !isTraining;
+          arrow.hidden = !isTraining;
+        });
+      };
+      modeButtons.forEach((button, modeId) => button.addEventListener("click", () => setMode(modeId)));
+
+      demo.append(heading, controls, diagram, explanation);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      setMode("train");
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");

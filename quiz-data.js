@@ -127,6 +127,31 @@ window.QUIZ_DATA = {
     {
       dimension: "conceptual", topic: "training", kicker: "LEARNING MODE ≠ ANSWERING MODE.",
       question: "What’s the key difference between training and inference?",
+      interaction: {
+        type: "training-inference",
+        title: "SAME MODEL. DIFFERENT MODE.",
+        modes: {
+          train: {
+            label: "TRAIN",
+            input: "Training examples",
+            output: "Prediction + target",
+            parameterStatus: "WEIGHTS UPDATE",
+            explanation: "Compare predictions with targets; optimization adjusts weights to reduce error."
+          },
+          inference: {
+            label: "INFERENCE",
+            input: "Your prompt",
+            output: "Generated response",
+            parameterStatus: "WEIGHTS HELD FIXED",
+            explanation: "Use learned weights to generate a response. Standard inference does not update them."
+          }
+        },
+        parameters: [
+          { label: "w1", before: "0.42", after: "0.46" },
+          { label: "w2", before: "-0.18", after: "-0.13" },
+          { label: "w3", before: "0.71", after: "0.74" }
+        ]
+      },
       answers: ["Training is done by people; inference is done by machines.", "Training adjusts model parameters; inference uses a trained model to produce outputs.", "Inference is when the model looks up its training data.", "They’re two names for the same process."],
       correct: 1,
       explanation: "During training, optimization updates model parameters from data. During inference, the trained model processes an input to generate a result. Some systems can be updated later, but ordinary inference is not training.",
