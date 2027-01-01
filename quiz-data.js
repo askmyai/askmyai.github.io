@@ -34,15 +34,27 @@ window.QUIZ_DATA = {
   questions: [
     {
       dimension: "conceptual", topic: "llm-history", kicker: "WHAT YEAR DID IT LAUNCH?",
-      question: "Remember when everyone suddenly started talking to AI? ChatGPT went public and the internet was never quite the same. What year did ChatGPT launch?",
+      question: "Time files when you vibecode. What year did ChatGPT become publicly available?",
       answers: ["2020", "2021", "2022", "2023"],
       correct: 2,
       explanation: "ChatGPT launched publicly on November 30, 2022.",
       feedbackAside: "Plot twist: LLMs existed long before ChatGPT. It just made them impossible to ignore.",
+      interaction: {
+        type: "timeline",
+        title: "A QUICK GPT TIMELINE",
+        steps: [
+          { label: "GPT-1", date: "2018" },
+          { label: "GPT-2" },
+          { label: "GPT-3" },
+          {
+            label: "SAM'S TWEET ↗",
+            url: "https://x.com/sama/status/1598038815599661056?lang=en"
+          }
+        ]
+      },
       proofImage: {
         src: "src/sam_tweet.png",
-        alt: "Sam Altman's verified post announcing ChatGPT on November 30, 2022.",
-        caption: "Sam Altman announced ChatGPT on November 30, 2022."
+        alt: "Sam Altman's verified post announcing ChatGPT on November 30, 2022."
       },
       wrong: ["Too early. ChatGPT launched in 2022. LLMs were already around.", "Not quite—ChatGPT's public launch was in 2022.", "Correct. ChatGPT launched on November 30, 2022.", "A year late. ChatGPT launched in 2022."]
     },

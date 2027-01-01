@@ -15,6 +15,7 @@
     copy: document.querySelector("#copy-button"),
     questionTitle: document.querySelector("#question-title"),
     questionKicker: document.querySelector("#question-kicker"),
+    questionInteraction: document.querySelector("#question-interaction"),
     answerList: document.querySelector("#answer-list"),
     feedback: document.querySelector("#feedback-panel"),
     feedbackIcon: document.querySelector("#feedback-icon"),
@@ -66,6 +67,45 @@
     renderQuestion();
   }
 
+  function renderQuestionInteraction(interaction) {
+    elements.questionInteraction.replaceChildren();
+    elements.questionInteraction.hidden = true;
+    if (!interaction || interaction.type !== "timeline") return;
+
+    const heading = document.createElement("p");
+    heading.className = "timeline-heading";
+    heading.textContent = interaction.title;
+    const timeline = document.createElement("ol");
+    timeline.className = "history-timeline";
+    timeline.setAttribute("aria-label", interaction.title);
+
+    interaction.steps.forEach((step, index) => {
+      const item = document.createElement("li");
+      item.className = `history-timeline-step${step.prompt ? " is-prompt" : ""}`;
+      item.style.setProperty("--step-delay", `${index * 240}ms`);
+
+      const label = document.createElement(step.url ? "a" : "span");
+      label.className = step.url ? "history-timeline-label history-timeline-link" : "history-timeline-label";
+      label.textContent = step.label;
+      if (step.url) {
+        label.href = step.url;
+        label.target = "_blank";
+        label.rel = "noopener noreferrer";
+      }
+      item.append(label);
+      if (step.date) {
+        const date = document.createElement("span");
+        date.className = "history-timeline-date";
+        date.textContent = step.date;
+        item.append(date);
+      }
+      timeline.append(item);
+    });
+
+    elements.questionInteraction.append(heading, timeline);
+    elements.questionInteraction.hidden = false;
+  }
+
   function renderQuestion() {
     const question = data.questions[questionIndex];
     const dimension = data.dimensions[question.dimension];
@@ -82,6 +122,7 @@
     document.querySelector(".dimension-dot").style.background = dimension.color;
     elements.counter.innerHTML = `${pad(questionIndex + 1)}<span> / ${total}</span>`;
     elements.questionKicker.textContent = question.kicker;
+    renderQuestionInteraction(question.interaction);
     elements.questionTitle.textContent = question.question;
     elements.feedback.hidden = true;
     elements.feedbackAside.hidden = true;
