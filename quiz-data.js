@@ -37,7 +37,7 @@ window.QUIZ_DATA = {
       question: "Time files when you vibecode. What year did ChatGPT become publicly available?",
       answers: ["2020", "2021", "2022", "2023"],
       correct: 2,
-      explanation: "ChatGPT launched publicly on November 30, 2022.",
+      // explanation: "ChatGPT launched publicly on November 30, 2022.",
       feedbackAside: "Plot twist: LLMs existed long before ChatGPT. It just made them impossible to ignore.",
       interaction: {
         type: "timeline",
