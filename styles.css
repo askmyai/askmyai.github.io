@@ -215,6 +215,13 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .training-inference-demo.is-inference .training-parameter-after { color: var(--purple); }
 .training-inference-demo.is-inference .training-flow-arrow { color: var(--purple); }
 .training-mode-explanation { min-height: 2.6em; margin: 0; color: var(--text); font-size: 10px; line-height: 1.4; }
+.parameter-scale-demo { display: grid; gap: 12px; }
+.parameter-scale-heading { margin: 0; color: var(--acid); font: 700 9px var(--font-mono); letter-spacing: .06em; }
+.parameter-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.parameter-scale-step { display: flex; min-width: 0; flex-direction: column; justify-content: flex-end; gap: 8px; opacity: 0; transform: translateY(4px); animation: scale-step-in .3s ease-out var(--step-delay) forwards; }
+.parameter-scale-value { color: var(--text); font: 700 14px var(--font-mono); }
+.parameter-scale-track { display: block; height: 8px; overflow: hidden; border: 1px solid var(--line); background: #11120f; }
+.parameter-scale-fill { display: block; width: 0; height: 100%; background: var(--acid); animation: parameter-bar-in .55s cubic-bezier(.2,.8,.2,1) calc(var(--step-delay) + 80ms) forwards; }
 .question-main h2 { max-width: 710px; margin: 0 0 28px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.06em; line-height: 1.13; }
 .answer-list { display: grid; gap: 9px; }
 .answer-option {
@@ -312,6 +319,8 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 @keyframes training-chip-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes training-model-travel { to { left: calc(96% - 110px); } }
 @keyframes training-model-travel-vertical { to { top: calc(100% - 26px); } }
+@keyframes scale-step-in { to { opacity: 1; transform: translateY(0); } }
+@keyframes parameter-bar-in { to { width: var(--bar-width); } }
 
 @media (max-width: 900px) {
   .intro-view { padding-left: 7vw; padding-right: 7vw; }

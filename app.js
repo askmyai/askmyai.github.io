@@ -552,6 +552,42 @@
       return;
     }
 
+    if (interaction.type === "parameter-scale") {
+      const demo = document.createElement("div");
+      demo.className = "parameter-scale-demo";
+      const heading = document.createElement("p");
+      heading.className = "parameter-scale-heading";
+      heading.textContent = interaction.title;
+      const scale = document.createElement("ol");
+      scale.className = "parameter-scale";
+      scale.setAttribute("aria-label", "Increasing parameter-count examples");
+      const maxLog = Math.log10(Math.max(...interaction.values.map((entry) => entry.parameters)));
+
+      interaction.values.forEach((entry, index) => {
+        const step = document.createElement("li");
+        step.className = "parameter-scale-step";
+        step.style.setProperty("--step-delay", `${index * 150}ms`);
+        const value = document.createElement("span");
+        value.className = "parameter-scale-value";
+        value.setAttribute("aria-label", `${entry.label} parameters`);
+        value.textContent = entry.label;
+        const track = document.createElement("span");
+        track.className = "parameter-scale-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "parameter-scale-fill";
+        fill.style.setProperty("--bar-width", `${Math.max(2, Math.log10(entry.parameters) / maxLog * 100)}%`);
+        track.append(fill);
+        step.append(value, track);
+        scale.append(step);
+      });
+
+      demo.append(heading, scale);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");

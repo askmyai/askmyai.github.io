@@ -160,6 +160,16 @@ window.QUIZ_DATA = {
     {
       dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE. SO ARE BIG NUMBERS.",
       question: "How big are language models, really? Let's compare parameter counts. Which statement is closest to reality?",
+      interaction: {
+        type: "parameter-scale",
+        title: "1B → 405B PARAMETERS",
+        values: [
+          { label: "1B", parameters: 1 },
+          { label: "7B", parameters: 7 },
+          { label: "70B", parameters: 70 },
+          { label: "405B", parameters: 405 }
+        ]
+      },
       answers: ["Small language models often have around 1–10 billion parameters; large LLMs can have tens or hundreds of billions.", "Small language models have thousands of parameters; large LLMs have millions.", "Most language models have roughly the same number of parameters. Their capabilities mainly depend on training data.", "LLMs typically start at one trillion parameters. Anything smaller is an SLM."],
       correct: 0,
       explanation: "That's the rough scale: small language models are often in the low billions, while large LLMs can have tens or hundreds of billions. The labels aren't standardized cutoffs, though, and parameter count alone doesn't determine a model's capabilities.",
