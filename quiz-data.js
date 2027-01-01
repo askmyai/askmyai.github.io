@@ -63,7 +63,7 @@ window.QUIZ_DATA = {
       question: "LLMs don't read text as you do... so what is a token?",
       interaction: {
         type: "tokenization",
-        note: "ILLUSTRATIVE SPLIT · TOKENIZERS VARY BY MODEL",
+        // note: "ILLUSTRATIVE SPLIT · TOKENIZERS VARY BY MODEL",
         replayLabel: "REPLAY TOKENIZATION",
         tokens: ["LL", "Ms", " don", "'t", " read", " text", " as", " you", " do", "...", " so", " what", " is", " a", " tok", "en", "?"]
       },
@@ -178,6 +178,15 @@ window.QUIZ_DATA = {
     {
       dimension: "conceptual", topic: "prediction", kicker: "PREDICTION ≠ KNOWING.",
       question: "At its core, a typical language model generates text by…",
+      interaction: {
+        type: "word-prediction",
+        words: [
+          { text: "Retrieving", probability: 8 },
+          { text: "Running", probability: 72 },
+          { text: "Searching", probability: 12 },
+          { text: "Assigning", probability: 8 }
+        ]
+      },
       answers: ["Retrieving the closest matching response from its training dataset.", "Running an autoregressive loop that predicts the next token based on the preceding context.", "Searching the internet for an answer before every response.", "Assigning probabilities to every possible sentence and selecting the best one."],
       correct: 1,
       explanation: "A typical autoregressive language model predicts a distribution over the next token given the preceding context, then generates tokens in sequence. Fluent text is not proof of verified facts or human-like thought.",

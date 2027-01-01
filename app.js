@@ -72,6 +72,7 @@
     const interaction = question.interaction;
     elements.questionTitle.replaceChildren();
     elements.questionTitle.classList.toggle("is-tokenized", interaction?.type === "tokenization");
+    elements.questionTitle.classList.toggle("is-word-prediction", interaction?.type === "word-prediction");
     if (interaction?.type === "tokenization") {
       elements.questionTitle.setAttribute("aria-label", question.question);
       interaction.tokens.forEach((token, index) => {
@@ -81,6 +82,31 @@
         piece.style.setProperty("--token-delay", `${index * 85}ms`);
         elements.questionTitle.append(piece);
       });
+      return;
+    }
+
+    if (interaction?.type === "word-prediction") {
+      const prompt = document.createElement("span");
+      prompt.textContent = question.question;
+      const prediction = document.createElement("span");
+      prediction.className = "question-word-prediction";
+      prediction.setAttribute("role", "group");
+      prediction.setAttribute("aria-label", "Candidate words and probabilities");
+      const highestProbability = Math.max(...interaction.words.map((word) => word.probability));
+      interaction.words.forEach((word, index) => {
+        const item = document.createElement("span");
+        item.className = "question-prediction-word";
+        item.style.setProperty("--word-index", String(index));
+        const text = document.createElement("span");
+        text.textContent = word.text;
+        const probability = document.createElement("span");
+        probability.className = `question-prediction-probability${word.probability === highestProbability ? " is-highest" : ""}`;
+        probability.textContent = `${word.probability}%`;
+        item.append(text, probability);
+        prediction.append(item);
+      });
+      elements.questionTitle.setAttribute("aria-label", question.question);
+      elements.questionTitle.append(prompt, prediction);
       return;
     }
 
