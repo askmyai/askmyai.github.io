@@ -99,7 +99,26 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "training", kicker: "PRE-TRAINING FROM SCRATCH COSTS. FINE-TUNING BUILDS.",
-      question: "Training a frontier LLM from scratch requires massive datasets, specialized infrastructure, thousands of GPU-hours, and a serious budget. So what's the difference between pre-training and fine-tuning?",
+      question: "Training a frontier LLM from scratch requires massive datasets, specialized infrastructure. But most models don't stop there. So, what's the difference between pre-training and fine-tuning?",
+      interaction: {
+        type: "training-stages",
+        title: "TWO STAGES. ONE MODEL, MORE FOCUSED.",
+        replayLabel: "REPLAY THE LEARNING",
+        stages: [
+          {
+            label: "01 / PRE-TRAINING",
+            description: "Broad, mixed data",
+            inputs: ["Books", "Code", "Conversations"],
+            outcome: "Learns broad patterns"
+          },
+          {
+            label: "02 / FINE-TUNING",
+            description: "Focused examples",
+            inputs: ["Support Q&A", "Style guide"],
+            outcome: "Adapts the same model for a specific task"
+          }
+        ]
+      },
       answers: ["Pre-training learns broad patterns from large datasets; fine-tuning further adapts an already pre-trained model for a narrower task or behavior.", "Pre-training adapts a model to one narrow task; fine-tuning trains a new model from scratch on broad data.", "Pre-training retrieves documents at answer time; fine-tuning expands the model's context window.", "Pre-training teaches grammar; fine-tuning guarantees factual answers."],
       correct: 0,
       explanation: "Pre-training learns broad patterns from data and creates the starting model. Fine-tuning continues from those pre-trained weights using more targeted data or objectives. The huge compute bill is for frontier-scale training from scratch—not every model or fine-tune.",

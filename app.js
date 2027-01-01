@@ -376,6 +376,68 @@
       return;
     }
 
+    if (interaction.type === "training-stages") {
+      const demo = document.createElement("div");
+      demo.className = "training-demo is-playing";
+      const heading = document.createElement("p");
+      heading.className = "training-demo-heading";
+      heading.textContent = interaction.title;
+      const stages = document.createElement("div");
+      stages.className = "training-pipeline";
+      stages.setAttribute("role", "group");
+      stages.setAttribute("aria-label", "Pre-training followed by fine-tuning");
+
+      interaction.stages.forEach((stage) => {
+        const item = document.createElement("section");
+        item.className = "training-stage";
+        const label = document.createElement("h3");
+        label.className = "training-stage-label";
+        label.textContent = stage.label;
+        const description = document.createElement("p");
+        description.className = "training-stage-description";
+        description.textContent = stage.description;
+        const inputs = document.createElement("ul");
+        inputs.className = "training-inputs";
+        inputs.setAttribute("aria-label", `Training inputs: ${stage.description}`);
+        stage.inputs.forEach((input, index) => {
+          const chip = document.createElement("li");
+          chip.className = "training-input-chip";
+          chip.style.setProperty("--chip-index", String(index));
+          chip.textContent = input;
+          inputs.append(chip);
+        });
+        const outcome = document.createElement("p");
+        outcome.className = "training-outcome";
+        outcome.textContent = stage.outcome;
+        item.append(label, description, inputs, outcome);
+        stages.append(item);
+      });
+
+      const modelTrack = document.createElement("div");
+      modelTrack.className = "training-model-track";
+      modelTrack.setAttribute("role", "img");
+      modelTrack.setAttribute("aria-label", "The same pre-trained model moves from stage one into fine-tuning, where it is adapted using focused examples.");
+      const model = document.createElement("span");
+      model.className = "training-model";
+      model.textContent = "SAME MODEL";
+      modelTrack.append(model);
+      stages.append(modelTrack);
+
+      const replay = document.createElement("button");
+      replay.type = "button";
+      replay.className = "text-button training-replay";
+      replay.textContent = interaction.replayLabel;
+      replay.addEventListener("click", () => {
+        demo.classList.remove("is-playing");
+        void demo.offsetWidth;
+        demo.classList.add("is-playing");
+      });
+      demo.append(heading, stages, replay);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");
