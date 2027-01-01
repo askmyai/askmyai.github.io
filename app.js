@@ -109,6 +109,70 @@
       return;
     }
 
+    if (interaction.type === "vector-space") {
+      const heading = document.createElement("p");
+      heading.className = "vector-space-heading";
+      heading.textContent = interaction.title;
+      const note = document.createElement("p");
+      note.className = "vector-space-note";
+      note.textContent = interaction.note;
+      const plot = document.createElement("div");
+      plot.className = "vector-space-plot";
+      plot.setAttribute("role", "group");
+      plot.setAttribute("aria-label", "Simplified vector space. Select a concept to explore nearby concepts.");
+      const readout = document.createElement("p");
+      readout.className = "vector-space-readout";
+      readout.setAttribute("aria-live", "polite");
+      readout.textContent = interaction.prompt;
+      const pointButtons = new Map();
+
+      interaction.points.forEach((point) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vector-space-point";
+        button.setAttribute("aria-label", `Explore ${point.label} in the vector space`);
+        button.setAttribute("aria-pressed", "false");
+        button.style.setProperty("--point-x", `${point.x}%`);
+        button.style.setProperty("--point-y", `${point.y}%`);
+        const dot = document.createElement("span");
+        dot.className = "vector-space-dot";
+        dot.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.className = "vector-space-label";
+        label.textContent = point.label;
+        button.append(dot, label);
+        button.addEventListener("click", () => {
+          const nearest = interaction.points
+            .filter((candidate) => candidate !== point)
+            .map((candidate) => ({
+              point: candidate,
+              distance: (candidate.x - point.x) ** 2 + (candidate.y - point.y) ** 2
+            }))
+            .sort((a, b) => a.distance - b.distance)
+            .slice(0, 2)
+            .map((candidate) => candidate.point);
+          const nearbyLabels = new Set(nearest.map((candidate) => candidate.label));
+
+          interaction.points.forEach((candidate) => {
+            const candidateButton = pointButtons.get(candidate.label);
+            const selected = candidate === point;
+            const nearby = nearbyLabels.has(candidate.label);
+            candidateButton.classList.toggle("is-selected", selected);
+            candidateButton.classList.toggle("is-neighbor", nearby);
+            candidateButton.classList.toggle("is-muted", !selected && !nearby);
+            candidateButton.setAttribute("aria-pressed", String(selected));
+          });
+          readout.textContent = `Closest to ${point.label}: ${nearest.map((candidate) => candidate.label).join(" and ")}.`;
+        });
+        pointButtons.set(point.label, button);
+        plot.append(button);
+      });
+
+      elements.questionInteraction.append(heading, note, plot, readout);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");

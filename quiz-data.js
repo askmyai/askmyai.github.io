@@ -79,6 +79,20 @@ window.QUIZ_DATA = {
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
       question: "LLMs don't read text as you do: token IDs are mapped to vectors of numbers called embeddings. So, what's an embedding?",
+      interaction: {
+        type: "vector-space",
+        title: "EXPLORE A TOY VECTOR SPACE",
+        note: "Closer concepts are more related in this simplified map. Real embeddings use many more dimensions.",
+        prompt: "Choose a point to reveal its closest neighbors.",
+        points: [
+          { label: "cat", x: 18, y: 28 },
+          { label: "dog", x: 31, y: 34 },
+          { label: "kitten", x: 20, y: 48 },
+          { label: "car", x: 69, y: 27 },
+          { label: "bus", x: 83, y: 40 },
+          { label: "truck", x: 68, y: 50 }
+        ]
+      },
       answers: ["Encrypts private text so the model cannot read it.", "A learned list of numbers that represents information and its relationships.", "Stores a perfect, searchable copy of the model’s training data.", "Measures how certain the model is that a statement is true."],
       correct: 1,
       explanation: "An embedding maps text or other data to a numerical vector. Similarity in that space can capture useful relationships—but an embedding is not encryption, a truth meter, or a perfect database.",
