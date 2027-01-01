@@ -72,7 +72,7 @@ window.QUIZ_DATA = {
       explanation: "Tokens are the chunks a model processes. A token might be a whole word, part of a word, punctuation, or other text—and tokenizers vary by model.",
       resource: {
         url: "https://developers.openai.com/api/docs/tokenizer",
-        label: "Check OpenAI's online tokenizer. It slices words into suspiciously tiny bits."
+        label: "Try OpenAI's tokenizer to see how text is split into tokens."
       },
       wrong: ["Dictionary words are cute, but tokenizers slice them up.", "Exactly. A token can be a word, part of one, or even punctuation.", "Some systems can use character-level tokens, but LLM tokenizers usually use larger chunks.", "Tokenizers differ between models, so tokens aren't universal units of meaning."]
     },
