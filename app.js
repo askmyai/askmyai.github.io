@@ -67,10 +67,49 @@
     renderQuestion();
   }
 
-  function renderQuestionInteraction(interaction) {
+  function renderQuestionTitle(question) {
+    const interaction = question.interaction;
+    elements.questionTitle.replaceChildren();
+    elements.questionTitle.classList.toggle("is-tokenized", interaction?.type === "tokenization");
+    if (interaction?.type === "tokenization") {
+      elements.questionTitle.setAttribute("aria-label", question.question);
+      interaction.tokens.forEach((token, index) => {
+        const piece = document.createElement("span");
+        piece.className = "token-fragment";
+        piece.textContent = token;
+        piece.style.setProperty("--token-delay", `${index * 85}ms`);
+        elements.questionTitle.append(piece);
+      });
+      return;
+    }
+
+    elements.questionTitle.removeAttribute("aria-label");
+    elements.questionTitle.textContent = question.question;
+  }
+
+  function renderQuestionInteraction(interaction, question) {
     elements.questionInteraction.replaceChildren();
     elements.questionInteraction.hidden = true;
-    if (!interaction || interaction.type !== "timeline") return;
+    if (!interaction) return;
+
+    if (interaction.type === "tokenization") {
+      const controls = document.createElement("div");
+      controls.className = "tokenization-controls";
+      const note = document.createElement("p");
+      note.className = "tokenization-note";
+      note.textContent = interaction.note;
+      const replay = document.createElement("button");
+      replay.type = "button";
+      replay.className = "text-button tokenization-replay";
+      replay.textContent = interaction.replayLabel;
+      replay.addEventListener("click", () => renderQuestionTitle(question));
+      controls.append(note, replay);
+      elements.questionInteraction.append(controls);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
+    if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");
     heading.className = "timeline-heading";
@@ -122,8 +161,8 @@
     document.querySelector(".dimension-dot").style.background = dimension.color;
     elements.counter.innerHTML = `${pad(questionIndex + 1)}<span> / ${total}</span>`;
     elements.questionKicker.textContent = question.kicker;
-    renderQuestionInteraction(question.interaction);
-    elements.questionTitle.textContent = question.question;
+    renderQuestionInteraction(question.interaction, question);
+    renderQuestionTitle(question);
     elements.feedback.hidden = true;
     elements.feedbackAside.hidden = true;
     elements.feedbackResource.hidden = true;

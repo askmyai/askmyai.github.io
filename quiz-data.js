@@ -60,7 +60,13 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "tokens", kicker: "WORDS? TOO CONVENIENT.",
-      question: "LLMs don't read text like you do... so what is a token?",
+      question: "LLMs don't read text as you do... so what is a token?",
+      interaction: {
+        type: "tokenization",
+        note: "ILLUSTRATIVE SPLIT · TOKENIZERS VARY BY MODEL",
+        replayLabel: "REPLAY TOKENIZATION",
+        tokens: ["LL", "Ms", " don", "'t", " read", " text", " as", " you", " do", "...", " so", " what", " is", " a", " tok", "en", "?"]
+      },
       answers: ["Always one complete word, exactly as you typed it.", "A chunk of text—often a word, part of a word, or punctuation.", "A single letter, because computers only understand characters.", "A unit of meaning that never changes between models."],
       correct: 1,
       explanation: "Tokens are the chunks a model processes. A token might be a whole word, part of a word, punctuation, or other text—and tokenizers vary by model.",
@@ -72,7 +78,7 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
-      question: "LLMs don't read text quite like you do: token IDs are mapped to vectors of numbers called embeddings. So, what's an embedding?",
+      question: "LLMs don't read text as you do: token IDs are mapped to vectors of numbers called embeddings. So, what's an embedding?",
       answers: ["Encrypts private text so the model cannot read it.", "A learned list of numbers that represents information and its relationships.", "Stores a perfect, searchable copy of the model’s training data.", "Measures how certain the model is that a statement is true."],
       correct: 1,
       explanation: "An embedding maps text or other data to a numerical vector. Similarity in that space can capture useful relationships—but an embedding is not encryption, a truth meter, or a perfect database.",

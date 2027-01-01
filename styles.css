@@ -152,6 +152,11 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .history-timeline-step.is-prompt .history-timeline-date { color: var(--acid); }
 .history-timeline-link { position: relative; z-index: 1; width: fit-content; color: var(--acid); text-decoration: underline; text-underline-offset: 2px; }
 .history-timeline-link:hover { color: var(--text); }
+.tokenization-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tokenization-note { margin: 0; color: var(--muted); font: 8px var(--font-mono); letter-spacing: .04em; }
+.tokenization-replay { flex: 0 0 auto; color: var(--acid); white-space: nowrap; }
+.tokenization-replay:hover { color: var(--text); }
+.question-main h2.is-tokenized .token-fragment { padding: 0 2px 2px; border-bottom: 1px solid #caff3855; background: #caff380d; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: token-appear .2s ease-out var(--token-delay) both; }
 .question-main h2 { max-width: 710px; margin: 0 0 28px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.06em; line-height: 1.13; }
 .answer-list { display: grid; gap: 9px; }
 .answer-option {
@@ -244,6 +249,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 @keyframes timeline-step-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes timeline-line-in { to { transform: scaleX(1); } }
 @keyframes timeline-dot-in { to { transform: scale(1); } }
+@keyframes token-appear { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 900px) {
   .intro-view { padding-left: 7vw; padding-right: 7vw; }
