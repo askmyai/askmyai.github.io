@@ -73,6 +73,7 @@
     elements.questionTitle.replaceChildren();
     elements.questionTitle.classList.toggle("is-tokenized", interaction?.type === "tokenization");
     elements.questionTitle.classList.toggle("is-word-prediction", interaction?.type === "word-prediction");
+    elements.questionTitle.classList.toggle("is-speed-typing", interaction?.type === "speed-typing");
     if (interaction?.type === "tokenization") {
       elements.questionTitle.setAttribute("aria-label", question.question);
       interaction.tokens.forEach((token, index) => {
@@ -107,6 +108,24 @@
       });
       elements.questionTitle.setAttribute("aria-label", question.question);
       elements.questionTitle.append(prompt, prediction);
+      return;
+    }
+
+    if (interaction?.type === "speed-typing") {
+      elements.questionTitle.setAttribute("aria-label", question.question);
+      let wordIndex = 0;
+      question.question.split(/(\s+)/).forEach((part) => {
+        if (/^\s+$/.test(part)) {
+          elements.questionTitle.append(document.createTextNode(part));
+          return;
+        }
+        const word = document.createElement("span");
+        word.className = "speed-typing-word";
+        word.style.setProperty("--typing-delay", `${wordIndex * interaction.tokenDelayMs}ms`);
+        word.textContent = part;
+        elements.questionTitle.append(word);
+        wordIndex += 1;
+      });
       return;
     }
 

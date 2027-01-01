@@ -228,6 +228,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .question-prediction-word { grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--acid); font: 700 11px var(--font-mono); line-height: 1; opacity: 0; transform: translateY(-.65em); white-space: nowrap; animation: question-word-drop 4s ease-in-out calc(var(--word-index) * 1s) infinite; }
 .question-prediction-probability { color: var(--muted); }
 .question-prediction-probability.is-highest { color: var(--acid); }
+.question-main h2.is-speed-typing .speed-typing-word { opacity: 0; animation: speed-typing-reveal .01s linear var(--typing-delay) forwards; }
 .question-main h2 { max-width: 710px; margin: 0 0 28px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.06em; line-height: 1.13; }
 .answer-list { display: grid; gap: 9px; }
 .answer-option {
@@ -332,6 +333,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
   5%, 17% { opacity: 1; transform: translateY(0); }
   22% { opacity: 0; transform: translateY(.65em); }
 }
+@keyframes speed-typing-reveal { to { opacity: 1; } }
 
 @media (max-width: 900px) {
   .intro-view { padding-left: 7vw; padding-right: 7vw; }
