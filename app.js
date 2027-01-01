@@ -50,6 +50,7 @@
   let questionIndex = 0;
   let answers = [];
   let toastTimeout;
+  let vectorSpaceResizeObserver;
 
   const pad = (value) => String(value).padStart(2, "0");
   const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -88,6 +89,8 @@
   }
 
   function renderQuestionInteraction(interaction, question) {
+    vectorSpaceResizeObserver?.disconnect();
+    vectorSpaceResizeObserver = null;
     elements.questionInteraction.replaceChildren();
     elements.questionInteraction.hidden = true;
     if (!interaction) return;
@@ -116,60 +119,260 @@
       const note = document.createElement("p");
       note.className = "vector-space-note";
       note.textContent = interaction.note;
-      const plot = document.createElement("div");
-      plot.className = "vector-space-plot";
-      plot.setAttribute("role", "group");
-      plot.setAttribute("aria-label", "Simplified vector space. Select a concept to explore nearby concepts.");
+      const canvas = document.createElement("canvas");
+      canvas.className = "vector-space-canvas";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "Rotatable 3D toy vector-space plot. Drag to rotate; select concept buttons below to explore nearest neighbors.");
+      canvas.textContent = "Rotatable 3D vector-space illustration.";
+      const rotateControls = document.createElement("div");
+      rotateControls.className = "vector-space-rotate-controls";
+      rotateControls.setAttribute("role", "group");
+      rotateControls.setAttribute("aria-label", "Rotate the 3D plot");
+      const rotateHint = document.createElement("span");
+      rotateHint.textContent = "ROTATE";
+      rotateControls.append(rotateHint);
+      const pointControls = document.createElement("div");
+      pointControls.className = "vector-space-point-controls";
+      pointControls.setAttribute("role", "group");
+      pointControls.setAttribute("aria-label", "Choose a concept to explore");
       const readout = document.createElement("p");
       readout.className = "vector-space-readout";
       readout.setAttribute("aria-live", "polite");
       readout.textContent = interaction.prompt;
       const pointButtons = new Map();
+      const rotation = { yaw: -0.55, pitch: 0.35 };
+      let selectedPoint = null;
+      let pointerDrag = null;
+      let screenPositions = new Map();
+      const nearbyPoints = (point) => interaction.points
+        .filter((candidate) => candidate !== point)
+        .map((candidate) => ({
+          point: candidate,
+          distance: (candidate.x - point.x) ** 2 + (candidate.y - point.y) ** 2 + (candidate.z - point.z) ** 2
+        }))
+        .sort((a, b) => a.distance - b.distance)
+        .slice(0, 1)
+        .map((candidate) => candidate.point);
+
+      const selectPoint = (point) => {
+        selectedPoint = point;
+        const neighbors = nearbyPoints(point);
+        const nearbyLabels = new Set(neighbors.map((candidate) => candidate.label));
+        interaction.points.forEach((candidate) => {
+          const button = pointButtons.get(candidate.label);
+          const selected = candidate === point;
+          const nearby = nearbyLabels.has(candidate.label);
+          button.classList.toggle("is-selected", selected);
+          button.classList.toggle("is-neighbor", nearby);
+          button.classList.toggle("is-muted", !selected && !nearby);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+        readout.textContent = `Closest to ${point.label}: ${neighbors[0].label}.`;
+        drawPlot();
+      };
+
+      const drawPlot = () => {
+        const context = canvas.getContext("2d");
+        if (!context) {
+          readout.textContent = "This browser cannot draw the plot. Use the concept buttons below to explore.";
+          return;
+        }
+        const bounds = canvas.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelWidth = Math.round(bounds.width * pixelRatio);
+        const pixelHeight = Math.round(bounds.height * pixelRatio);
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        context.clearRect(0, 0, bounds.width, bounds.height);
+
+        const centerX = bounds.width / 2;
+        const centerY = bounds.height / 2;
+        const scale = Math.min(bounds.width * 0.36, bounds.height * 0.32);
+        const cosYaw = Math.cos(rotation.yaw);
+        const sinYaw = Math.sin(rotation.yaw);
+        const cosPitch = Math.cos(rotation.pitch);
+        const sinPitch = Math.sin(rotation.pitch);
+        const project = (point) => {
+          const rotatedX = point.x * cosYaw - point.z * sinYaw;
+          const depth = point.x * sinYaw + point.z * cosYaw;
+          const rotatedY = point.y * cosPitch - depth * sinPitch;
+          const rotatedDepth = point.y * sinPitch + depth * cosPitch;
+          const perspective = 3.2 / (3.2 - rotatedDepth);
+          return {
+            x: centerX + rotatedX * scale * perspective,
+            y: centerY - rotatedY * scale * perspective,
+            depth: rotatedDepth
+          };
+        };
+        const strokeSegment = (start, end, color, width = 1) => {
+          const first = project(start);
+          const second = project(end);
+          context.strokeStyle = color;
+          context.lineWidth = width;
+          context.beginPath();
+          context.moveTo(first.x, first.y);
+          context.lineTo(second.x, second.y);
+          context.stroke();
+        };
+
+        const corners = [];
+        [-1, 1].forEach((x) => [-1, 1].forEach((y) => [-1, 1].forEach((z) => corners.push({ x, y, z }))));
+        context.strokeStyle = "#85857c44";
+        context.lineWidth = 1;
+        for (let first = 0; first < corners.length; first += 1) {
+          for (let second = first + 1; second < corners.length; second += 1) {
+            const differences = ["x", "y", "z"].filter((axis) => corners[first][axis] !== corners[second][axis]);
+            if (differences.length === 1) strokeSegment(corners[first], corners[second], "#85857c44");
+          }
+        }
+        const axes = [
+          { point: { x: 1.15, y: 0, z: 0 }, label: "X" },
+          { point: { x: 0, y: 1.15, z: 0 }, label: "Y" },
+          { point: { x: 0, y: 0, z: 1.15 }, label: "Z" }
+        ];
+        axes.forEach((axis) => {
+          strokeSegment({ x: 0, y: 0, z: 0 }, axis.point, "#caff3855");
+          const endpoint = project(axis.point);
+          context.fillStyle = "#85857c";
+          context.font = "9px SFMono-Regular, Consolas, monospace";
+          context.textAlign = "center";
+          context.textBaseline = "middle";
+          context.fillText(axis.label, endpoint.x, endpoint.y);
+        });
+
+        screenPositions = new Map();
+        const projectedPoints = interaction.points
+          .map((point) => ({ point, position: project(point) }))
+          .sort((a, b) => a.position.depth - b.position.depth);
+        if (selectedPoint) {
+          const origin = project(selectedPoint);
+          nearbyPoints(selectedPoint).forEach((neighbor) => {
+            const destination = project(neighbor);
+            context.strokeStyle = "#caff3880";
+            context.lineWidth = 1.5;
+            context.beginPath();
+            context.moveTo(origin.x, origin.y);
+            context.lineTo(destination.x, destination.y);
+            context.stroke();
+          });
+        }
+        projectedPoints.forEach(({ point, position }) => {
+          screenPositions.set(point.label, position);
+          const selected = point === selectedPoint;
+          const neighbor = selectedPoint && nearbyPoints(selectedPoint).includes(point);
+          context.globalAlpha = selectedPoint && !selected && !neighbor ? 0.3 : 1;
+          context.fillStyle = selected || neighbor ? "#caff38" : "#b59bff";
+          context.beginPath();
+          context.arc(position.x, position.y, selected ? 6 : 4.5, 0, Math.PI * 2);
+          context.fill();
+          if (selected) {
+            context.strokeStyle = "#caff3880";
+            context.lineWidth = 2;
+            context.beginPath();
+            context.arc(position.x, position.y, 10, 0, Math.PI * 2);
+            context.stroke();
+          }
+          context.fillStyle = selected || neighbor ? "#f0efe8" : "#aaa99e";
+          context.font = "10px SFMono-Regular, Consolas, monospace";
+          context.textAlign = "center";
+          context.textBaseline = "bottom";
+          context.fillText(point.label, position.x, position.y - 7);
+        });
+        context.globalAlpha = 1;
+      };
+
+      const selectPointAt = (x, y) => {
+        const closest = interaction.points
+          .map((point) => {
+            const position = screenPositions.get(point.label);
+            return { point, distance: Math.hypot(position.x - x, position.y - y) };
+          })
+          .sort((a, b) => a.distance - b.distance)[0];
+        if (closest && closest.distance <= 24) selectPoint(closest.point);
+      };
 
       interaction.points.forEach((point) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "vector-space-point";
-        button.setAttribute("aria-label", `Explore ${point.label} in the vector space`);
+        button.className = "vector-space-choice";
         button.setAttribute("aria-pressed", "false");
-        button.style.setProperty("--point-x", `${point.x}%`);
-        button.style.setProperty("--point-y", `${point.y}%`);
-        const dot = document.createElement("span");
-        dot.className = "vector-space-dot";
-        dot.setAttribute("aria-hidden", "true");
-        const label = document.createElement("span");
-        label.className = "vector-space-label";
-        label.textContent = point.label;
-        button.append(dot, label);
-        button.addEventListener("click", () => {
-          const nearest = interaction.points
-            .filter((candidate) => candidate !== point)
-            .map((candidate) => ({
-              point: candidate,
-              distance: (candidate.x - point.x) ** 2 + (candidate.y - point.y) ** 2
-            }))
-            .sort((a, b) => a.distance - b.distance)
-            .slice(0, 2)
-            .map((candidate) => candidate.point);
-          const nearbyLabels = new Set(nearest.map((candidate) => candidate.label));
-
-          interaction.points.forEach((candidate) => {
-            const candidateButton = pointButtons.get(candidate.label);
-            const selected = candidate === point;
-            const nearby = nearbyLabels.has(candidate.label);
-            candidateButton.classList.toggle("is-selected", selected);
-            candidateButton.classList.toggle("is-neighbor", nearby);
-            candidateButton.classList.toggle("is-muted", !selected && !nearby);
-            candidateButton.setAttribute("aria-pressed", String(selected));
-          });
-          readout.textContent = `Closest to ${point.label}: ${nearest.map((candidate) => candidate.label).join(" and ")}.`;
-        });
+        button.textContent = point.label;
+        button.setAttribute("aria-label", `Explore ${point.label}`);
+        button.addEventListener("click", () => selectPoint(point));
         pointButtons.set(point.label, button);
-        plot.append(button);
+        pointControls.append(button);
       });
 
-      elements.questionInteraction.append(heading, note, plot, readout);
+      const rotations = [
+        { symbol: "←", label: "Rotate left", yaw: -0.3, pitch: 0 },
+        { symbol: "→", label: "Rotate right", yaw: 0.3, pitch: 0 },
+        { symbol: "↑", label: "Tilt up", yaw: 0, pitch: -0.3 },
+        { symbol: "↓", label: "Tilt down", yaw: 0, pitch: 0.3 }
+      ];
+      rotations.forEach((action) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vector-space-rotate-button";
+        button.setAttribute("aria-label", action.label);
+        button.textContent = action.symbol;
+        button.addEventListener("click", () => {
+          rotation.yaw += action.yaw;
+          rotation.pitch = Math.max(-1.1, Math.min(1.1, rotation.pitch + action.pitch));
+          drawPlot();
+        });
+        rotateControls.append(button);
+      });
+
+      canvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        pointerDrag = {
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          lastX: event.clientX,
+          lastY: event.clientY,
+          moved: false
+        };
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.add("is-dragging");
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
+        const deltaX = event.clientX - pointerDrag.lastX;
+        const deltaY = event.clientY - pointerDrag.lastY;
+        pointerDrag.lastX = event.clientX;
+        pointerDrag.lastY = event.clientY;
+        pointerDrag.moved ||= Math.hypot(event.clientX - pointerDrag.startX, event.clientY - pointerDrag.startY) > 4;
+        if (pointerDrag.moved) {
+          rotation.yaw += deltaX * 0.009;
+          rotation.pitch = Math.max(-1.1, Math.min(1.1, rotation.pitch + deltaY * 0.009));
+          drawPlot();
+        }
+      });
+      canvas.addEventListener("pointerup", (event) => {
+        if (!pointerDrag || event.pointerId !== pointerDrag.id) return;
+        const dragged = pointerDrag.moved;
+        pointerDrag = null;
+        canvas.classList.remove("is-dragging");
+        if (dragged) {
+          readout.textContent = "Plot rotated. Select a concept to explore nearby points.";
+        } else {
+          const bounds = canvas.getBoundingClientRect();
+          selectPointAt(event.clientX - bounds.left, event.clientY - bounds.top);
+        }
+      });
+      canvas.addEventListener("pointercancel", () => {
+        pointerDrag = null;
+        canvas.classList.remove("is-dragging");
+      });
+
+      elements.questionInteraction.append(heading, note, canvas, rotateControls, pointControls, readout);
       elements.questionInteraction.hidden = false;
+      drawPlot();
+      vectorSpaceResizeObserver = new ResizeObserver(drawPlot);
+      vectorSpaceResizeObserver.observe(canvas);
       return;
     }
 

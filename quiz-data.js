@@ -78,25 +78,24 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
-      question: "LLMs don't read text as you do: token IDs are mapped to vectors of numbers called embeddings. So, what's an embedding?",
+      question: "Text is split into tokens. Each token gets an ID, which is used to look up a vector in a learned embedding matrix. What is this vector called, and what does it represent?",
       interaction: {
         type: "vector-space",
-        title: "EXPLORE A TOY VECTOR SPACE",
-        note: "Closer concepts are more related in this simplified map. Real embeddings use many more dimensions.",
-        prompt: "Choose a point to reveal its closest neighbors.",
+        title: "ROTATE A TOY 3D VECTOR SPACE",
+        note: "Drag to rotate. Nearby concepts are more related. Real embeddings use many more dimensions.",
+        prompt: "Select a concept to reveal its closest neighbor.",
         points: [
-          { label: "cat", x: 18, y: 28 },
-          { label: "dog", x: 31, y: 34 },
-          { label: "kitten", x: 20, y: 48 },
-          { label: "car", x: 69, y: 27 },
-          { label: "bus", x: 83, y: 40 },
-          { label: "truck", x: 68, y: 50 }
+          { label: "cat", x: -0.72, y: -0.32, z: 0.1 },
+          { label: "kitten", x: -0.65, y: 0.18, z: 0.08 },
+          { label: "car", x: 0.48, y: -0.4, z: -0.1 },
+          { label: "bus", x: 0.76, y: -0.1, z: 0.12 },
+          { label: "truck", x: 0.46, y: 0.22, z: -0.04 }
         ]
       },
-      answers: ["Encrypts private text so the model cannot read it.", "A learned list of numbers that represents information and its relationships.", "Stores a perfect, searchable copy of the model’s training data.", "Measures how certain the model is that a statement is true."],
-      correct: 1,
-      explanation: "An embedding maps text or other data to a numerical vector. Similarity in that space can capture useful relationships—but an embedding is not encryption, a truth meter, or a perfect database.",
-      wrong: ["Embeddings are representations, not a privacy feature. Please do not ship secrets on that assumption.", "Exactly. Related concepts can end up closer together in the learned vector space.", "Nope. A vector representation is not a verbatim archive or guaranteed lookup table.", "A distance in embedding space is not a confidence score or truth detector."]
+      answers: ["An embedding — a numerical representation of a token in a high-dimensional space.", "A logit — the probability assigned to a token.", "A positional encoding — a representation of the token's meaning.", "A gradient — a measure of how much the model's weights need to change."],
+      correct: 0,
+      explanation: "The token ID selects a learned vector from the embedding matrix. In this toy 3D map, nearby points represent related items; real embedding vectors have many dimensions. A logit is a raw score, a positional encoding represents sequence position, and gradients guide training updates.",
+      wrong: ["Exactly. The token ID is used to look up its learned embedding vector.", "A logit is a raw score for a possible token, not an embedding vector or a probability by itself.", "Positional encodings represent where a token occurs in the sequence, not its meaning.", "Gradients guide parameter updates during training; they're not token representations."]
     },
     {
       dimension: "conceptual", topic: "training", kicker: "PRE-TRAINING FROM SCRATCH COSTS. FINE-TUNING BUILDS.",

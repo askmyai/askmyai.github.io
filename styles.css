@@ -159,15 +159,19 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .question-main h2.is-tokenized .token-fragment { padding: 0 2px 2px; border-bottom: 1px solid #caff3855; background: #caff380d; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: token-appear .2s ease-out var(--token-delay) both; }
 .vector-space-heading { margin: 0 0 6px; color: var(--acid); font: 8px var(--font-mono); letter-spacing: .06em; }
 .vector-space-note { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.4; }
-.vector-space-plot { position: relative; height: 205px; overflow: hidden; border: 1px solid var(--line); background-color: #11120f; background-image: linear-gradient(to right, #ffffff08 1px, transparent 1px), linear-gradient(to bottom, #ffffff08 1px, transparent 1px); background-size: 25% 25%; }
-.vector-space-point { position: absolute; left: var(--point-x); top: var(--point-y); display: flex; min-width: 44px; min-height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; border: 0; background: transparent; color: var(--muted); cursor: pointer; transform: translate(-50%, -50%); transition: opacity .18s, color .18s; }
-.vector-space-point:focus-visible { outline: 1px solid var(--acid); outline-offset: 1px; }
-.vector-space-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 0 4px #b59bff1a; transition: background .18s, box-shadow .18s, transform .18s; }
-.vector-space-label { font: 9px var(--font-mono); }
-.vector-space-point:hover, .vector-space-point.is-selected, .vector-space-point.is-neighbor { color: var(--text); }
-.vector-space-point.is-selected .vector-space-dot { background: var(--acid); box-shadow: 0 0 0 5px #caff3825; transform: scale(1.2); }
-.vector-space-point.is-neighbor .vector-space-dot { background: var(--acid); }
-.vector-space-point.is-muted { opacity: .35; }
+.vector-space-canvas { display: block; width: 100%; height: 220px; border: 1px solid var(--line); background: #11120f; cursor: grab; touch-action: none; }
+.vector-space-canvas.is-dragging { cursor: grabbing; }
+.vector-space-rotate-controls { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
+.vector-space-rotate-controls > span { margin-right: auto; color: var(--muted); font: 8px var(--font-mono); letter-spacing: .06em; }
+.vector-space-rotate-button { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.vector-space-rotate-button:hover { border-color: var(--acid); color: var(--acid); }
+.vector-space-rotate-button:focus-visible, .vector-space-choice:focus-visible { outline: 1px solid var(--acid); outline-offset: 2px; }
+.vector-space-point-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.vector-space-choice { min-width: 44px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: 8px var(--font-mono); cursor: pointer; transition: color .18s, border-color .18s, opacity .18s; }
+.vector-space-choice:hover, .vector-space-choice.is-selected, .vector-space-choice.is-neighbor { color: var(--text); }
+.vector-space-choice.is-selected { border-color: var(--acid); color: var(--acid); }
+.vector-space-choice.is-neighbor { border-color: #caff3866; }
+.vector-space-choice.is-muted { opacity: .45; }
 .vector-space-readout { min-height: 1em; margin: 10px 0 0; color: var(--acid); font: 8px var(--font-mono); }
 .question-main h2 { max-width: 710px; margin: 0 0 28px; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.06em; line-height: 1.13; }
 .answer-list { display: grid; gap: 9px; }
