@@ -143,15 +143,18 @@
     if (interaction.type === "tokenization") {
       const controls = document.createElement("div");
       controls.className = "tokenization-controls";
-      const note = document.createElement("p");
-      note.className = "tokenization-note";
-      note.textContent = interaction.note;
+      if (interaction.note) {
+        const note = document.createElement("p");
+        note.className = "tokenization-note";
+        note.textContent = interaction.note;
+        controls.append(note);
+      }
       const replay = document.createElement("button");
       replay.type = "button";
       replay.className = "text-button tokenization-replay";
       replay.textContent = interaction.replayLabel;
       replay.addEventListener("click", () => renderQuestionTitle(question));
-      controls.append(note, replay);
+      controls.append(replay);
       elements.questionInteraction.append(controls);
       elements.questionInteraction.hidden = false;
       return;
@@ -423,18 +426,28 @@
 
     if (interaction.type === "training-stages") {
       const demo = document.createElement("div");
-      demo.className = "training-demo is-playing";
+      demo.className = "training-demo";
       const heading = document.createElement("p");
       heading.className = "training-demo-heading";
       heading.textContent = interaction.title;
-      const stages = document.createElement("div");
-      stages.className = "training-pipeline";
-      stages.setAttribute("role", "group");
-      stages.setAttribute("aria-label", "Pre-training followed by fine-tuning");
+      const stageMeta = document.createElement("div");
+      stageMeta.className = "training-stage-meta";
+      const stageCount = document.createElement("span");
+      stageCount.className = "training-stage-count";
+      stageCount.setAttribute("aria-live", "polite");
+      stageCount.textContent = `01 / ${String(interaction.stages.length).padStart(2, "0")}`;
+      stageMeta.append(stageCount);
 
-      interaction.stages.forEach((stage) => {
-        const item = document.createElement("section");
-        item.className = "training-stage";
+      const card = document.createElement("div");
+      card.className = "training-flip-card";
+      card.setAttribute("role", "group");
+      card.setAttribute("aria-label", "Pre-training followed by fine-tuning");
+      const cardInner = document.createElement("div");
+      cardInner.className = "training-flip-card-inner";
+      const faces = interaction.stages.map((stage, index) => {
+        const face = document.createElement("section");
+        face.className = "training-stage-face";
+        face.setAttribute("aria-hidden", String(index !== 0));
         const label = document.createElement("h3");
         label.className = "training-stage-label";
         label.textContent = stage.label;
@@ -444,40 +457,44 @@
         const inputs = document.createElement("ul");
         inputs.className = "training-inputs";
         inputs.setAttribute("aria-label", `Training inputs: ${stage.description}`);
-        stage.inputs.forEach((input, index) => {
+        stage.inputs.forEach((input) => {
           const chip = document.createElement("li");
           chip.className = "training-input-chip";
-          chip.style.setProperty("--chip-index", String(index));
           chip.textContent = input;
           inputs.append(chip);
         });
         const outcome = document.createElement("p");
         outcome.className = "training-outcome";
         outcome.textContent = stage.outcome;
-        item.append(label, description, inputs, outcome);
-        stages.append(item);
+        face.append(label, description, inputs, outcome);
+        cardInner.append(face);
+        return face;
       });
-
-      const modelTrack = document.createElement("div");
-      modelTrack.className = "training-model-track";
-      modelTrack.setAttribute("role", "img");
-      modelTrack.setAttribute("aria-label", "The same pre-trained model moves from stage one into fine-tuning, where it is adapted using focused examples.");
-      const model = document.createElement("span");
-      model.className = "training-model";
-      model.textContent = "SAME MODEL";
-      modelTrack.append(model);
-      stages.append(modelTrack);
+      card.append(cardInner);
 
       const replay = document.createElement("button");
       replay.type = "button";
       replay.className = "text-button training-replay";
       replay.textContent = interaction.replayLabel;
+      let flipTimer;
+      const playStages = () => {
+        window.clearTimeout(flipTimer);
+        card.classList.remove("is-flipped");
+        faces.forEach((face, index) => face.setAttribute("aria-hidden", String(index !== 0)));
+        stageCount.textContent = `01 / ${String(interaction.stages.length).padStart(2, "0")}`;
+        if (interaction.stages.length > 1) {
+          flipTimer = window.setTimeout(() => {
+            card.classList.add("is-flipped");
+            faces.forEach((face, index) => face.setAttribute("aria-hidden", String(index !== 1)));
+            stageCount.textContent = `02 / ${String(interaction.stages.length).padStart(2, "0")}`;
+          }, 2200);
+        }
+      };
+      playStages();
       replay.addEventListener("click", () => {
-        demo.classList.remove("is-playing");
-        void demo.offsetWidth;
-        demo.classList.add("is-playing");
+        playStages();
       });
-      demo.append(heading, stages, replay);
+      demo.append(heading, stageMeta, card, replay);
       elements.questionInteraction.append(demo);
       elements.questionInteraction.hidden = false;
       return;

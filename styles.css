@@ -154,7 +154,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .history-timeline-link:hover { color: var(--text); }
 .tokenization-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tokenization-note { margin: 0; color: var(--muted); font: 8px var(--font-mono); letter-spacing: .04em; }
-.tokenization-replay { flex: 0 0 auto; color: var(--acid); white-space: nowrap; }
+.tokenization-replay { flex: 0 0 auto; margin-left: auto; color: var(--acid); white-space: nowrap; }
 .tokenization-replay:hover { color: var(--text); }
 .question-main h2.is-tokenized .token-fragment { padding: 0 2px 2px; border-bottom: 1px solid #caff3855; background: #caff380d; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: token-appear .2s ease-out var(--token-delay) both; }
 .vector-space-heading { margin: 0 0 6px; color: var(--acid); font: 8px var(--font-mono); letter-spacing: .06em; }
@@ -174,24 +174,20 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .vector-space-choice.is-muted { opacity: .45; }
 .vector-space-readout { min-height: 1em; margin: 10px 0 0; color: var(--acid); font: 8px var(--font-mono); }
 .training-demo-heading { margin: 0 0 13px; color: var(--acid); font: 8px var(--font-mono); letter-spacing: .06em; }
-.training-pipeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 9px; }
-.training-stage { min-width: 0; padding: 12px; border: 1px solid var(--line); background: #11120f; }
-.training-stage:first-child { grid-column: 1; grid-row: 1; }
-.training-stage:nth-child(2) { grid-column: 2; grid-row: 1; opacity: 0; transform: translateY(5px); }
+.training-stage-meta { display: flex; justify-content: flex-end; margin-bottom: 8px; color: var(--muted); font: 8px var(--font-mono); letter-spacing: .05em; }
+.training-stage-count { color: var(--acid); }
+.training-flip-card { display: grid; perspective: 700px; }
+.training-flip-card-inner { display: grid; grid-area: 1 / 1; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.8,.2,1); }
+.training-flip-card.is-flipped .training-flip-card-inner { transform: rotateY(180deg); }
+.training-stage-face { grid-area: 1 / 1; min-height: 152px; padding: 13px; border: 1px solid var(--line); background: #11120f; backface-visibility: hidden; }
+.training-stage-face:last-child { transform: rotateY(180deg); }
 .training-stage-label { margin: 0; color: var(--text); font: 700 9px var(--font-mono); letter-spacing: .04em; }
 .training-stage-description { margin: 5px 0 10px; color: var(--muted); font-size: 10px; }
 .training-inputs { display: flex; min-height: 28px; flex-wrap: wrap; align-content: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .training-input-chip { padding: 4px 6px; border: 1px solid #44453a; color: #b6b7a9; font: 7px var(--font-mono); }
 .training-outcome { margin: 11px 0 0; color: var(--muted); font-size: 9px; }
-.training-model-track { position: relative; grid-column: 1 / -1; grid-row: 2; height: 38px; margin: 0 12px; }
-.training-model-track::before { position: absolute; top: 50%; right: 7%; left: 7%; height: 1px; background: #55564b; content: ""; }
-.training-model { position: absolute; top: 50%; left: 4%; display: grid; width: 110px; height: 26px; place-items: center; border: 1px solid var(--acid); background: #11120f; color: var(--acid); font: 700 8px var(--font-mono); letter-spacing: .04em; transform: translateY(-50%); }
 .training-replay { margin-top: 12px; color: var(--acid); font-size: 8px; }
 .training-replay:hover { color: var(--text); }
-.training-demo.is-playing .training-stage:nth-child(2) { animation: training-stage-in .4s ease-out 1.9s forwards; }
-.training-demo.is-playing .training-input-chip { opacity: 0; transform: translateY(4px); animation: training-chip-in .32s ease-out calc(var(--chip-index) * 120ms) forwards; }
-.training-demo.is-playing .training-stage:nth-child(2) .training-input-chip { animation-delay: calc(2.15s + var(--chip-index) * 120ms); }
-.training-demo.is-playing .training-model { animation: training-model-travel .85s cubic-bezier(.2,.8,.2,1) 1.2s forwards; }
 .training-inference-demo { display: grid; gap: 10px; }
 .training-mode-controls { display: flex; gap: 6px; }
 .training-mode-button { min-width: 82px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); background: #11120f; color: var(--muted); font: 700 8px var(--font-mono); letter-spacing: .04em; cursor: pointer; }
@@ -372,10 +368,6 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 @keyframes timeline-line-in { to { transform: scaleX(1); } }
 @keyframes timeline-dot-in { to { transform: scale(1); } }
 @keyframes token-appear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes training-stage-in { to { opacity: 1; transform: translateY(0); } }
-@keyframes training-chip-in { to { opacity: 1; transform: translateY(0); } }
-@keyframes training-model-travel { to { left: calc(96% - 110px); } }
-@keyframes training-model-travel-vertical { to { top: calc(100% - 26px); } }
 @keyframes scale-step-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes parameter-bar-in { to { width: var(--bar-width); } }
 @keyframes question-word-drop {
@@ -431,13 +423,6 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
   .side-doodle { display: none; }
   .question-main h2 { margin-bottom: 22px; font-size: 30px; }
   .question-interaction { margin-bottom: 19px; padding: 12px 10px 13px; }
-  .training-pipeline { grid-template-columns: 1fr; }
-  .training-stage:first-child { grid-column: 1; grid-row: 1; }
-  .training-stage:nth-child(2) { grid-column: 1; grid-row: 3; margin-top: 0; }
-  .training-model-track { grid-column: 1; grid-row: 2; width: 100%; height: 42px; margin: 0; }
-  .training-model-track::before { top: 0; right: auto; bottom: 0; left: 50%; width: 1px; height: auto; }
-  .training-model { top: 0; left: 50%; transform: translateX(-50%); }
-  .training-demo.is-playing .training-model { animation-name: training-model-travel-vertical; }
   .training-inference-diagram { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .training-mode-io { align-items: center; flex-direction: row; justify-content: space-between; gap: 12px; }
   .training-mode-value { margin-top: 0; text-align: right; }

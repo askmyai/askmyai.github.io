@@ -34,7 +34,7 @@ window.QUIZ_DATA = {
   questions: [
     {
       dimension: "conceptual", topic: "llm-history", kicker: "WHAT YEAR DID IT LAUNCH?",
-      question: "Time files when you vibecode. What year did ChatGPT become publicly available?",
+      question: "Time flies when you vibecode. What year did ChatGPT become publicly available?",
       answers: ["2020", "2021", "2022", "2023"],
       correct: 2,
       // explanation: "ChatGPT launched publicly on November 30, 2022.",
@@ -102,7 +102,7 @@ window.QUIZ_DATA = {
       question: "Training a frontier LLM from scratch requires massive datasets, specialized infrastructure. But most models don't stop there. So, what's the difference between pre-training and fine-tuning?",
       interaction: {
         type: "training-stages",
-        title: "TWO STAGES. ONE MODEL, MORE FOCUSED.",
+        title: "TWO STAGES. ONE MODEL.",
         replayLabel: "REPLAY THE LEARNING",
         stages: [
           {
