@@ -125,11 +125,10 @@ window.QUIZ_DATA = {
       wrong: ["Retrieval and context windows are different techniques, not pre-training or fine-tuning.", "That's backwards: fine-tuning builds on the pre-trained model; it doesn't train a new one from scratch.", "Exactly. Fine-tuning starts from a pre-trained model and adapts it further.", "Neither stage guarantees factual answers; fine-tuning does not install a truth detector."]
     },
     {
-      dimension: "conceptual", topic: "training", kicker: "LEARNING MODE ≠ ANSWERING MODE.",
+      dimension: "conceptual", topic: "training", kicker: "SAME MODEL. DIFFERENT MODE",
       question: "What’s the key difference between training and inference?",
       interaction: {
         type: "training-inference",
-        title: "SAME MODEL. DIFFERENT MODE.",
         modes: {
           train: {
             label: "TRAIN",
@@ -162,7 +161,6 @@ window.QUIZ_DATA = {
       question: "How big are language models, really? Let's compare parameter counts. Which statement is closest to reality?",
       interaction: {
         type: "parameter-scale",
-        title: "1B → 405B PARAMETERS",
         values: [
           { label: "1B", parameters: 1 },
           { label: "7B", parameters: 7 },

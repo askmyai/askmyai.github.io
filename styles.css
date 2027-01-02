@@ -212,7 +212,6 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .training-inference-demo.is-inference .training-flow-arrow { color: var(--purple); }
 .training-mode-explanation { min-height: 2.6em; margin: 0; color: var(--text); font-size: 10px; line-height: 1.4; }
 .parameter-scale-demo { display: grid; gap: 12px; }
-.parameter-scale-heading { margin: 0; color: var(--acid); font: 700 9px var(--font-mono); letter-spacing: .06em; }
 .parameter-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .parameter-scale-step { display: flex; min-width: 0; flex-direction: column; justify-content: flex-end; gap: 8px; opacity: 0; transform: translateY(4px); animation: scale-step-in .3s ease-out var(--step-delay) forwards; }
 .parameter-scale-value { color: var(--text); font: 700 14px var(--font-mono); }

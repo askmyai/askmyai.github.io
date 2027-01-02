@@ -506,9 +506,6 @@
     if (interaction.type === "training-inference") {
       const demo = document.createElement("div");
       demo.className = "training-inference-demo";
-      const heading = document.createElement("p");
-      heading.className = "training-demo-heading";
-      heading.textContent = interaction.title;
       const controls = document.createElement("div");
       controls.className = "training-mode-controls";
       controls.setAttribute("role", "group");
@@ -610,7 +607,7 @@
       };
       modeButtons.forEach((button, modeId) => button.addEventListener("click", () => setMode(modeId)));
 
-      demo.append(heading, controls, diagram, explanation);
+      demo.append(controls, diagram, explanation);
       elements.questionInteraction.append(demo);
       elements.questionInteraction.hidden = false;
       setMode("train");
@@ -620,9 +617,6 @@
     if (interaction.type === "parameter-scale") {
       const demo = document.createElement("div");
       demo.className = "parameter-scale-demo";
-      const heading = document.createElement("p");
-      heading.className = "parameter-scale-heading";
-      heading.textContent = interaction.title;
       const scale = document.createElement("ol");
       scale.className = "parameter-scale";
       scale.setAttribute("aria-label", "Increasing parameter-count examples");
@@ -647,7 +641,7 @@
         scale.append(step);
       });
 
-      demo.append(heading, scale);
+      demo.append(scale);
       elements.questionInteraction.append(demo);
       elements.questionInteraction.hidden = false;
       return;
