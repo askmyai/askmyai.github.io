@@ -119,10 +119,10 @@ window.QUIZ_DATA = {
           }
         ]
       },
-      answers: ["Pre-training learns broad patterns from large datasets; fine-tuning further adapts an already pre-trained model for a narrower task or behavior.", "Pre-training adapts a model to one narrow task; fine-tuning trains a new model from scratch on broad data.", "Pre-training retrieves documents at answer time; fine-tuning expands the model's context window.", "Pre-training teaches grammar; fine-tuning guarantees factual answers."],
-      correct: 0,
+      answers: ["Pre-training retrieves documents at answer time; fine-tuning expands the model's context window.", "Pre-training adapts a model to one narrow task; fine-tuning trains a new model from scratch on broad data.", "Pre-training learns broad patterns from large datasets; fine-tuning further adapts an already pre-trained model for a narrower task or behavior.", "Pre-training teaches grammar; fine-tuning guarantees factual answers."],
+      correct: 2,
       explanation: "Pre-training learns broad patterns from data and creates the starting model. Fine-tuning continues from those pre-trained weights using more targeted data or objectives. The huge compute bill is for frontier-scale training from scratch—not every model or fine-tune.",
-      wrong: ["Exactly. Fine-tuning starts from a pre-trained model and adapts it further.", "That's backwards: fine-tuning builds on the pre-trained model; it doesn't train a new one from scratch.", "Retrieval and context windows are different techniques, not pre-training or fine-tuning.", "Neither stage guarantees factual answers; fine-tuning does not install a truth detector."]
+      wrong: ["Retrieval and context windows are different techniques, not pre-training or fine-tuning.", "That's backwards: fine-tuning builds on the pre-trained model; it doesn't train a new one from scratch.", "Exactly. Fine-tuning starts from a pre-trained model and adapts it further.", "Neither stage guarantees factual answers; fine-tuning does not install a truth detector."]
     },
     {
       dimension: "conceptual", topic: "training", kicker: "LEARNING MODE ≠ ANSWERING MODE.",
@@ -152,10 +152,10 @@ window.QUIZ_DATA = {
           { label: "w3", before: "0.71", after: "0.74" }
         ]
       },
-      answers: ["Training is done by people; inference is done by machines.", "Training adjusts model parameters; inference uses a trained model to produce outputs.", "Inference is when the model looks up its training data.", "They’re two names for the same process."],
-      correct: 1,
+      answers: ["Training is done by people; inference is done by machines.", "They’re two names for the same process.", "Inference is when the model looks up its training data.", "Training adjusts model parameters; inference uses a trained model to produce outputs."],
+      correct: 3,
       explanation: "During training, optimization updates model parameters from data. During inference, the trained model processes an input to generate a result. Some systems can be updated later, but ordinary inference is not training.",
-      wrong: ["Both involve machines, and people can be involved in preparing data or evaluating either stage.", "That’s the distinction. Inference is the model doing its job, not learning from your chat.", "Inference runs the learned model; it is not a guaranteed search of its training set.", "Different processes, different compute bills."]
+      wrong: ["Both involve machines, and people can be involved in preparing data or evaluating either stage.", "Different processes, different compute bills.", "Inference runs the learned model; it is not a guaranteed search of its training set.", "That’s the distinction. Inference is the model doing its job, not learning from your chat."]
     },
     {
       dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE. SO ARE BIG NUMBERS.",
@@ -187,10 +187,10 @@ window.QUIZ_DATA = {
           { text: "Assigning", probability: 8 }
         ]
       },
-      answers: ["Retrieving the closest matching response from its training dataset.", "Running an autoregressive loop that predicts the next token based on the preceding context.", "Searching the internet for an answer before every response.", "Assigning probabilities to every possible sentence and selecting the best one."],
-      correct: 1,
+      answers: ["Retrieving the closest matching response from its training dataset.", "Searching the internet for an answer before every response.", "Running an autoregressive loop that predicts the next token based on the preceding context.", "Assigning probabilities to every possible sentence and selecting the best one."],
+      correct: 2,
       explanation: "A typical autoregressive language model predicts a distribution over the next token given the preceding context, then generates tokens in sequence. Fluent text is not proof of verified facts or human-like thought.",
-      wrong: ["There is no built-in universal encyclopedia doing a fact check for every sentence.", "That’s the central idea: next-token prediction, repeated over a sequence.", "Browsing is an extra tool some products can provide—not what every model does by default.", "The output can look thoughtful without establishing human-like understanding."]
+      wrong: ["There is no built-in universal encyclopedia doing a fact check for every sentence.", "Browsing is an extra tool some products can provide—not what every model does by default.", "That’s the central idea: next-token prediction, repeated over a sequence.", "The output can look thoughtful without establishing human-like understanding."]
     },
     {
       dimension: "practical", topic: "throughput", kicker: "FAST GENERATION. SLOWER HUMAN REVIEW.",
@@ -199,11 +199,11 @@ window.QUIZ_DATA = {
         type: "speed-typing",
         tokenDelayMs: 28
       },
-      answers: ["You can review AI-generated code at roughly 100 tokens per second too.", "AI can generate 100+ tokens per second, while you can only read around 5. That's a 20× speed gap.", "AI generates code 20× faster because it understands languages better.", "Generating 100 tokens per second means the AI can process 20× more information than a human."],
-      correct: 1,
+      answers: ["You can review AI-generated code at roughly 100 tokens per second too.", "Generating 100 tokens per second means the AI can process 20× more information than a human.", "AI generates code 20× faster because it understands languages better.", "AI can generate 100+ tokens per second, while you can only read around 5. That's a 20× speed gap."],
+      correct: 3,
       explanation: "That's a serious speed mismatch. AI can generate code roughly 20× faster than you can read it. And reading is just step one—you still need to understand, review, test, and debug it. Welcome to cognitive overload.",
       feedbackAside: "The AI's done typing. Congratulations: you're now the bottleneck.",
-      wrong: ["The model's output speed doesn't make your reading or review speed any faster.", "Right: roughly 100 generated tokens versus 5 read tokens per second is a 20× output-to-reading speed gap.", "Generation speed doesn't show that a model understands programming languages better.", "Tokens per second measures token output, not how much information the model processes."]
+      wrong: ["The model's output speed doesn't make your reading or review speed any faster.", "Tokens per second measures token output, not how much information the model processes.", "Generation speed doesn't show that a model understands programming languages better.", "Right: roughly 100 generated tokens versus 5 read tokens per second is a 20× output-to-reading speed gap."]
     },
     {
       dimension: "practical", topic: "agents", kicker: "AN AGENT IS A SYSTEM, NOT A MODEL INSTALLER.",
@@ -254,10 +254,10 @@ window.QUIZ_DATA = {
           { id: "license", label: "LICENSE", status: "CHECK TERMS", detail: "Use, modification, and redistribution can have conditions." }
         ]
       },
-      answers: ["You can access the model's learned parameters, but its code, training data, and usage rights depend on what's released and its license.", "The source code, training data, and a license allowing any use are all automatically public.", "You can freely modify and use the model for any purpose, with no restrictions.", "The model is guaranteed to be safer and more accurate than closed models."],
-      correct: 0,
+      answers: ["The model is guaranteed to be safer and more accurate than closed models.", "The source code, training data, and a license allowing any use are all automatically public.", "You can freely modify and use the model for any purpose, with no restrictions.", "You can access the model's learned parameters, but its code, training data, and usage rights depend on what's released and its license."],
+      correct: 3,
       explanation: "Open-weight generally means the trained parameters are made available. It does not automatically make the training data or full source code public, and the license may limit how you can use or redistribute the model.",
-      wrong: ["Right. Weights may be downloadable, but code, data, and usage rights are separate questions.", "Not necessarily. Weights can be released without the training data or source code, and license terms vary.", "Check the specific license: open weights do not automatically mean unrestricted use.", "Availability says nothing by itself about safety or accuracy; evaluate the model for your use case."]
+      wrong: ["Availability says nothing by itself about safety or accuracy; evaluate the model for your use case.", "Not necessarily. Weights can be released without the training data or source code, and license terms vary.", "Check the specific license: open weights do not automatically mean unrestricted use.", "Right. Weights may be downloadable, but code, data, and usage rights are separate questions."]
     },
     {
       dimension: "practical", topic: "multimodal", kicker: "MULTIMODAL. STILL NOT MAGIC.",

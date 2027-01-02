@@ -12,7 +12,6 @@
     retake: document.querySelector("#retake-button"),
     download: document.querySelector("#download-button"),
     linkedin: document.querySelector("#linkedin-button"),
-    copy: document.querySelector("#copy-button"),
     questionTitle: document.querySelector("#question-title"),
     questionKicker: document.querySelector("#question-kicker"),
     questionInteraction: document.querySelector("#question-interaction"),
@@ -1044,7 +1043,6 @@
     const gradeTitle = data.grades[grade].title;
     const summary = `I got ${grade}/5 — ${gradeTitle} — on LLM or BS?, the AI literacy challenge. How AI literate are you, really?`;
     elements.linkedin.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(summary)}`;
-    elements.copy.dataset.resultUrl = shareUrl;
   }
 
   function showSharedReport() {
@@ -1194,19 +1192,6 @@
     startQuiz();
   });
   elements.download.addEventListener("click", downloadScorecard);
-  elements.copy.addEventListener("click", async () => {
-    const url = elements.copy.dataset.resultUrl;
-    if (!url) {
-      showToast("Couldn't create a result link. Please try taking the quiz again.");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast("Your score link is copied. Go make it everyone’s problem.");
-    } catch (error) {
-      showToast("Couldn't copy automatically. Download your scorecard or share it on LinkedIn.");
-    }
-  });
 
   if (!showSharedReport()) setView("intro");
 })();
