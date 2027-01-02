@@ -155,7 +155,7 @@ window.QUIZ_DATA = {
       wrong: ["Both involve machines, and people can be involved in preparing data or evaluating either stage.", "Different processes, different compute bills.", "Inference runs the learned model; it is not a guaranteed search of its training set.", "That’s the distinction. Inference is the model doing its job, not learning from your chat."]
     },
     {
-      dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE. SO ARE BIG NUMBERS.",
+      dimension: "conceptual", topic: "model-size", kicker: "SMALL IS RELATIVE - 1,000,000,000",
       question: "How big are language models, really? Let's compare parameter counts. Which statement is closest to reality?",
       interaction: {
         type: "parameter-scale",
