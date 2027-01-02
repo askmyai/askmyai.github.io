@@ -633,6 +633,39 @@
       return;
     }
 
+    if (interaction.type === "agent-loop") {
+      const demo = document.createElement("div");
+      demo.className = "agent-loop-demo";
+      const stages = document.createElement("ol");
+      stages.className = "agent-loop-cycle";
+      stages.setAttribute("aria-label", "Agent loop: Think, Tool, Observe, Act");
+
+      interaction.stages.forEach((stage, index) => {
+        const item = document.createElement("li");
+        item.className = "agent-loop-stage";
+        item.style.setProperty("--stage-delay", `${index * 1200}ms`);
+        const number = document.createElement("span");
+        number.className = "agent-loop-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        const label = document.createElement("h3");
+        label.className = "agent-loop-label";
+        label.textContent = stage.label;
+        const phase = document.createElement("span");
+        phase.className = "agent-loop-phase";
+        phase.textContent = stage.phase;
+        const description = document.createElement("p");
+        description.className = "agent-loop-description";
+        description.textContent = stage.description;
+        item.append(number, label, phase, description);
+        stages.append(item);
+      });
+
+      demo.append(stages);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");

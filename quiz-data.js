@@ -208,6 +208,15 @@ window.QUIZ_DATA = {
     {
       dimension: "practical", topic: "agents", kicker: "AN AGENT IS A SYSTEM, NOT A MODEL INSTALLER.",
       question: "Everyone's talking about AI agents. But does turning an LLM into an agent mean installing another model or a separate AI application?",
+      interaction: {
+        type: "agent-loop",
+        stages: [
+          { label: "Think", phase: "REASON", description: "Interpret the goal and plan a next step." },
+          { label: "Tool", phase: "EXECUTE", description: "Call a tool or carry out that step." },
+          { label: "Observe", phase: "EVALUATE", description: "Inspect what happened and what came back." },
+          { label: "Act", phase: "DECIDE NEXT STEP", description: "Choose another tool or action—or finish." }
+        ]
+      },
       answers: ["Yes. An agent needs a separate orchestration model to supervise the primary LLM.", "No. An agent is an LLM configured with instructions, tools, and a control loop that allows it to perform tasks and take actions.", "No. Any LLM with access to a sufficiently detailed prompt can be considered an agent.", "No. Any LLM automatically becomes an agent as soon as you send it a prompt."],
       correct: 1,
       explanation: "An agent is usually an application or system pattern around a model: it may give the model tools and instructions, then run a control loop to act on results. It can reuse an existing model and live inside an existing product. The exact architecture varies.",
@@ -215,7 +224,7 @@ window.QUIZ_DATA = {
     },
     {
       dimension: "practical", topic: "rag", kicker: "GIVE THE MODEL SOURCES. KEEP YOUR RECEIPTS.",
-      question: "An employee asks an LLM about a policy in the company's internal documentation, which the model wasn't trained on. What mechanism lets it answer using those documents?",
+      question: "You ask an LLM about a policy buried in your company's internal documentation, which it wasn't trained on. What mechanism lets it answer using those documents?",
       answers: ["RAG: retrieve relevant, authorized passages at query time and provide them to the model as context.", "Fine-tuning: retrain the model on every document so it memorizes the latest policies.", "A larger context window: it automatically gives the model access to every company file.", "Lowering the temperature: it makes the model's existing knowledge more accurate."],
       correct: 0,
       explanation: "RAG retrieves relevant material—such as passages from internal documentation—and places it in the model's context when it answers. The retrieval system still needs proper access controls, and retrieved sources can be incomplete or misrepresented.",
