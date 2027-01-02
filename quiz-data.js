@@ -81,8 +81,7 @@ window.QUIZ_DATA = {
       question: "Text is split into tokens. Each token gets an ID, which is used to look up a vector in a learned embedding matrix. What is this vector called, and what does it represent?",
       interaction: {
         type: "vector-space",
-        title: "ROTATE A TOY 3D VECTOR SPACE",
-        note: "Drag to rotate. Nearby concepts are more related. Real embeddings use many more dimensions.",
+        title: "ROTATE THE 3D VECTOR SPACE, Nearby concepts are more related.",
         prompt: "Select a concept to reveal its closest neighbor.",
         points: [
           { label: "cat", x: -0.72, y: -0.32, z: 0.1 },
