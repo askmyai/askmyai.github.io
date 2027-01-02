@@ -197,7 +197,7 @@ window.QUIZ_DATA = {
       question: "An average adult reads roughly 5 tokens per second. An LLM can generate 100+ tokens per second. So, what's the catch when you're vibe coding?",
       interaction: {
         type: "speed-typing",
-        tokenDelayMs: 14
+        tokenDelayMs: 28
       },
       answers: ["You can review AI-generated code at roughly 100 tokens per second too.", "AI can generate 100+ tokens per second, while you can only read around 5. That's a 20× speed gap.", "AI generates code 20× faster because it understands languages better.", "Generating 100 tokens per second means the AI can process 20× more information than a human."],
       correct: 1,
