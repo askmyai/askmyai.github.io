@@ -156,7 +156,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .tokenization-note { margin: 0; color: var(--muted); font: 8px var(--font-mono); letter-spacing: .04em; }
 .tokenization-replay { flex: 0 0 auto; margin-left: auto; color: var(--acid); white-space: nowrap; }
 .tokenization-replay:hover { color: var(--text); }
-.question-main h2.is-tokenized .token-fragment { padding: 0 2px 2px; border-bottom: 1px solid #caff3855; background: #caff380d; box-decoration-break: clone; -webkit-box-decoration-break: clone; animation: token-appear .2s ease-out var(--token-delay) both; }
+.question-main h2.is-tokenized .token-fragment { display: inline-block; margin: 0 .08em .12em 0; padding: 0 .14em .04em; border: 1px solid #caff3855; border-radius: 3px; background: #caff380d; animation: token-appear .42s ease-out var(--token-delay) both; }
 .vector-space-heading { margin: 0 0 6px; color: var(--acid); font: 8px var(--font-mono); letter-spacing: .06em; }
 .vector-space-note { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.4; }
 .vector-space-canvas { display: block; width: 100%; height: 220px; border: 1px solid var(--line); background: #11120f; cursor: grab; touch-action: none; }
@@ -367,7 +367,10 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 @keyframes timeline-step-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes timeline-line-in { to { transform: scaleX(1); } }
 @keyframes timeline-dot-in { to { transform: scale(1); } }
-@keyframes token-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes token-appear {
+  from { opacity: 0; border-color: var(--acid); background: #caff3830; box-shadow: 0 0 9px #caff3840; transform: translateY(3px) scale(.94); }
+  to { opacity: 1; border-color: #caff3855; background: #caff380d; box-shadow: none; transform: translateY(0) scale(1); }
+}
 @keyframes scale-step-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes parameter-bar-in { to { width: var(--bar-width); } }
 @keyframes question-word-drop {

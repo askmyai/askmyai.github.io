@@ -77,9 +77,13 @@
     if (interaction?.type === "tokenization") {
       elements.questionTitle.setAttribute("aria-label", question.question);
       interaction.tokens.forEach((token, index) => {
+        const leadingWhitespace = token.match(/^\s+/)?.[0] || "";
+        if (leadingWhitespace) {
+          elements.questionTitle.append(document.createTextNode(leadingWhitespace));
+        }
         const piece = document.createElement("span");
         piece.className = "token-fragment";
-        piece.textContent = token;
+        piece.textContent = token.slice(leadingWhitespace.length);
         piece.style.setProperty("--token-delay", `${index * 85}ms`);
         elements.questionTitle.append(piece);
       });
@@ -1093,7 +1097,7 @@
     context.fillText("BS.", 144, 73);
     context.fillStyle = "#85857c";
     context.font = "500 13px 'SFMono-Regular', Consolas, monospace";
-    context.fillText("THE AI LITERACY STRESS TEST", 58, 111);
+    context.fillText("THE AI LITERACY TEST", 58, 111);
     context.fillStyle = "#caff38";
     context.font = "700 236px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
     context.fillText(grade, 48, 373);
