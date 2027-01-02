@@ -751,6 +751,68 @@
       return;
     }
 
+    if (interaction.type === "open-weight-layers") {
+      const demo = document.createElement("div");
+      demo.className = "open-weight-demo";
+      const layers = document.createElement("div");
+      layers.className = "open-weight-layers";
+      layers.setAttribute("role", "group");
+      layers.setAttribute("aria-label", "What an open-weight release does and does not include");
+
+      interaction.layers.forEach((layer) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `open-weight-card${layer.defaultOpen ? " is-available" : ""}`;
+        card.setAttribute("aria-expanded", String(Boolean(layer.defaultOpen)));
+        const detailId = `open-weight-detail-${layer.id}`;
+        card.setAttribute("aria-controls", detailId);
+        const header = document.createElement("span");
+        header.className = "open-weight-header";
+        const label = document.createElement("span");
+        label.className = "open-weight-label";
+        label.textContent = layer.label;
+        const status = document.createElement("span");
+        status.className = "open-weight-status";
+        status.textContent = layer.status;
+        header.append(label, status);
+        const detail = document.createElement("span");
+        detail.className = "open-weight-detail";
+        detail.id = detailId;
+        detail.hidden = !layer.defaultOpen;
+        if (layer.tensor) {
+          detail.classList.add("open-weight-tensor");
+          detail.setAttribute("role", "img");
+          detail.setAttribute("aria-label", `Example tensor values: ${layer.tensor.map((row) => row.join(", ")).join("; ")}`);
+          layer.tensor.forEach((row) => {
+            const tensorRow = document.createElement("span");
+            tensorRow.className = "open-weight-tensor-row";
+            tensorRow.setAttribute("aria-hidden", "true");
+            row.forEach((value) => {
+              const cell = document.createElement("span");
+              cell.className = "open-weight-tensor-cell";
+              cell.textContent = value;
+              tensorRow.append(cell);
+            });
+            detail.append(tensorRow);
+          });
+        } else {
+          detail.textContent = layer.detail;
+        }
+        card.append(header, detail);
+        card.addEventListener("click", () => {
+          const expanded = card.getAttribute("aria-expanded") !== "true";
+          card.setAttribute("aria-expanded", String(expanded));
+          detail.hidden = !expanded;
+        });
+        layers.append(card);
+      });
+
+      demo.append(layers);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");

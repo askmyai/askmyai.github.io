@@ -260,6 +260,18 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .rag-demo.is-playing .rag-source.is-relevant { animation: rag-match-pulse .45s ease-out 1.05s both; }
 .rag-replay { justify-self: start; color: var(--acid); }
 .rag-replay:hover { color: var(--text); }
+.open-weight-demo { display: grid; gap: 9px; }
+.open-weight-layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.open-weight-card { display: flex; min-width: 0; min-height: 74px; flex-direction: column; align-items: stretch; gap: 9px; padding: 9px; border: 1px solid var(--line); background: #11120f; text-align: left; cursor: pointer; transition: border-color .18s, background .18s; }
+.open-weight-card:hover, .open-weight-card[aria-expanded="true"] { border-color: #caff3877; background: #caff380a; }
+.open-weight-card:focus-visible { outline: 1px solid var(--acid); outline-offset: 2px; }
+.open-weight-header { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 5px; }
+.open-weight-label { color: var(--text); font: 700 8px/1.35 var(--font-mono); }
+.open-weight-status { color: var(--acid); font: 6px/1.4 var(--font-mono); text-align: right; }
+.open-weight-detail { color: var(--muted); font-size: 9px; line-height: 1.4; }
+.open-weight-tensor { display: grid; width: 100%; max-width: 108px; gap: 4px; margin: auto; }
+.open-weight-tensor-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.open-weight-tensor-cell { padding: 3px 1px; border: 1px solid #caff3844; background: #caff380a; color: var(--acid); font: 7px var(--font-mono); text-align: center; }
 .question-main { min-width: 0; }
 .question-main h2.is-word-prediction { display: block; }
 .question-word-prediction { display: grid; grid-template-rows: 1fr; width: 190px; height: 46px; margin-top: 12px; padding: 4px 8px; overflow: hidden; border-left: 2px solid var(--acid); background: #caff3809; box-sizing: border-box; }
@@ -433,6 +445,7 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
   .rag-flow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .rag-prompt-stage, .rag-llm-stage { align-self: stretch; }
   .rag-flow-arrow { transform: rotate(90deg); }
+  .open-weight-layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .history-timeline-label { font-size: 10px; }
   .history-timeline-date { font-size: 7px; }
   .answer-option { min-height: 56px; padding: 11px; gap: 11px; }

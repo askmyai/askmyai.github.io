@@ -243,8 +243,17 @@ window.QUIZ_DATA = {
       wrong: ["Exactly. RAG retrieves relevant, authorized passages and supplies them as context at answer time.", "Fine-tuning updates model parameters; RAG can supply current documents without retraining the model.", "A context window holds information given to the model; it does not grant access to files by itself.", "Temperature affects output variation, not access to internal documents or factual accuracy."]
     },
     {
-      dimension: "practical", topic: "open-weights", kicker: "OPEN WEIGHTS ≠ OPEN EVERYTHING.",
+      dimension: "practical", topic: "open-weights", kicker: "OPEN WEIGHTS ≠ OPEN SOURCE...TAP THE CARDS",
       question: "A model's weights are available to download. What does “open-weight” tell you—and what doesn't it guarantee?",
+      interaction: {
+        type: "open-weight-layers",
+        layers: [
+          { id: "weights", label: "WEIGHTS", status: "TENSOR FILES", tensor: [["0.12", "-0.34", "0.08"], ["0.71", "0.25", "-0.49"]], defaultOpen: true },
+          { id: "code", label: "SOURCE CODE", status: "NOT IMPLIED", detail: "The code may or may not be released." },
+          { id: "data", label: "TRAINING DATA", status: "NOT IMPLIED", detail: "The training data may remain private or undisclosed." },
+          { id: "license", label: "LICENSE", status: "CHECK TERMS", detail: "Use, modification, and redistribution can have conditions." }
+        ]
+      },
       answers: ["You can access the model's learned parameters, but its code, training data, and usage rights depend on what's released and its license.", "The source code, training data, and a license allowing any use are all automatically public.", "You can freely modify and use the model for any purpose, with no restrictions.", "The model is guaranteed to be safer and more accurate than closed models."],
       correct: 0,
       explanation: "Open-weight generally means the trained parameters are made available. It does not automatically make the training data or full source code public, and the license may limit how you can use or redistribute the model.",
