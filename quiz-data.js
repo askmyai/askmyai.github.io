@@ -225,6 +225,18 @@ window.QUIZ_DATA = {
     {
       dimension: "practical", topic: "rag", kicker: "GIVE THE MODEL SOURCES. KEEP YOUR RECEIPTS.",
       question: "You ask an LLM about a policy buried in your company's internal documentation, which it wasn't trained on. What mechanism lets it answer using those documents?",
+      interaction: {
+        type: "rag-retrieval",
+        prompt: "How much annual leave do I get?",
+        sources: [
+          { title: "Travel policy", excerpt: "Flights require manager approval." },
+          { title: "Annual leave policy", excerpt: "20 days of leave per year.", relevant: true },
+          { title: "Health benefits", excerpt: "Medical and dental plan options." }
+        ],
+        contextLabel: "PROMPT + RETRIEVED CONTEXT",
+        answer: "The sample policy provides 20 days of annual leave.",
+        replayLabel: "REPLAY RETRIEVAL"
+      },
       answers: ["RAG: retrieve relevant, authorized passages at query time and provide them to the model as context.", "Fine-tuning: retrain the model on every document so it memorizes the latest policies.", "A larger context window: it automatically gives the model access to every company file.", "Lowering the temperature: it makes the model's existing knowledge more accurate."],
       correct: 0,
       explanation: "RAG retrieves relevant material—such as passages from internal documentation—and places it in the model's context when it answers. The retrieval system still needs proper access controls, and retrieved sources can be incomplete or misrepresented.",

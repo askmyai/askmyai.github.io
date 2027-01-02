@@ -666,6 +666,91 @@
       return;
     }
 
+    if (interaction.type === "rag-retrieval") {
+      const demo = document.createElement("div");
+      demo.className = "rag-demo is-playing";
+      const flow = document.createElement("div");
+      flow.className = "rag-flow";
+      flow.setAttribute("role", "group");
+      flow.setAttribute("aria-label", "RAG retrieves relevant context between a prompt and an LLM");
+
+      const createStage = (className, label) => {
+        const stage = document.createElement("section");
+        stage.className = `rag-flow-stage ${className}`;
+        const heading = document.createElement("h3");
+        heading.className = "rag-stage-label";
+        heading.textContent = label;
+        stage.append(heading);
+        return stage;
+      };
+
+      const prompt = createStage("rag-prompt-stage", "PROMPT");
+      const promptText = document.createElement("p");
+      promptText.className = "rag-prompt-text";
+      promptText.textContent = interaction.prompt;
+      prompt.append(promptText);
+
+      const firstArrow = document.createElement("span");
+      firstArrow.className = "rag-flow-arrow";
+      firstArrow.setAttribute("aria-hidden", "true");
+      firstArrow.textContent = "→";
+
+      const retrieval = createStage("rag-retrieval-stage", "RAG");
+      const retrievalLabel = document.createElement("p");
+      retrievalLabel.className = "rag-retrieval-label";
+      retrievalLabel.textContent = "RETRIEVE RELEVANT SOURCE";
+      const sources = document.createElement("ul");
+      sources.className = "rag-source-list";
+      sources.setAttribute("aria-label", "Example company documents");
+      interaction.sources.forEach((source) => {
+        const item = document.createElement("li");
+        item.className = `rag-source${source.relevant ? " is-relevant" : ""}`;
+        const title = document.createElement("strong");
+        title.textContent = source.title;
+        const excerpt = document.createElement("span");
+        excerpt.textContent = source.excerpt;
+        item.append(title, excerpt);
+        if (source.relevant) {
+          const match = document.createElement("span");
+          match.className = "rag-source-match";
+          match.textContent = "MATCH";
+          item.append(match);
+        }
+        sources.append(item);
+      });
+      retrieval.append(retrievalLabel, sources);
+
+      const secondArrow = document.createElement("span");
+      secondArrow.className = "rag-flow-arrow";
+      secondArrow.setAttribute("aria-hidden", "true");
+      secondArrow.textContent = "→";
+
+      const llm = createStage("rag-llm-stage", "LLM");
+      const contextLabel = document.createElement("p");
+      contextLabel.className = "rag-context-label";
+      contextLabel.textContent = interaction.contextLabel;
+      const answer = document.createElement("p");
+      answer.className = "rag-answer";
+      answer.textContent = interaction.answer;
+      llm.append(contextLabel, answer);
+
+      const replay = document.createElement("button");
+      replay.type = "button";
+      replay.className = "text-button rag-replay";
+      replay.textContent = interaction.replayLabel;
+      replay.addEventListener("click", () => {
+        demo.classList.remove("is-playing");
+        void demo.offsetWidth;
+        demo.classList.add("is-playing");
+      });
+
+      flow.append(prompt, firstArrow, retrieval, secondArrow, llm);
+      demo.append(flow, replay);
+      elements.questionInteraction.append(demo);
+      elements.questionInteraction.hidden = false;
+      return;
+    }
+
     if (interaction.type !== "timeline") return;
 
     const heading = document.createElement("p");
