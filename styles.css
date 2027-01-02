@@ -157,7 +157,6 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .tokenization-replay { flex: 0 0 auto; margin-left: auto; color: var(--acid); white-space: nowrap; }
 .tokenization-replay:hover { color: var(--text); }
 .question-main h2.is-tokenized .token-fragment { display: inline-block; margin: 0 .08em .12em 0; padding: 0 .14em .04em; border: 1px solid #caff3855; border-radius: 3px; background: #caff380d; animation: token-appear .42s ease-out var(--token-delay) both; }
-.vector-space-heading { margin: 0 0 6px; color: var(--acid); font: 8px var(--font-mono); letter-spacing: .06em; }
 .vector-space-canvas { display: block; width: 100%; height: 220px; border: 1px solid var(--line); background: #11120f; cursor: grab; touch-action: none; }
 .vector-space-canvas.is-dragging { cursor: grabbing; }
 .vector-space-rotate-controls { display: flex; align-items: center; gap: 6px; margin-top: 9px; }
@@ -351,6 +350,8 @@ h1 { margin: 28px 0 0; font-size: clamp(90px, 13vw, 188px); line-height: .72; le
 .button-secondary:hover { border-color: var(--acid); color: var(--acid); }
 .retake-button { margin-left: auto; }
 .result-disclaimer { margin-top: 21px; color: #6e6f65; font-size: 8px; line-height: 1.5; }
+.result-meme { max-width: 520px; margin: 30px auto 0; }
+.result-meme img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 clamp(22px, 5.5vw, 88px); border-top: 1px solid var(--line); color: #77786d; font-size: 8px; }
 .footer-brand { color: var(--text); font: 700 14px var(--font-display); letter-spacing: -.07em; }

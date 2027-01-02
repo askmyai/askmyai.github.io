@@ -164,9 +164,6 @@
     }
 
     if (interaction.type === "vector-space") {
-      const heading = document.createElement("p");
-      heading.className = "vector-space-heading";
-      heading.textContent = interaction.title;
       const canvas = document.createElement("canvas");
       canvas.className = "vector-space-canvas";
       canvas.setAttribute("role", "img");
@@ -416,7 +413,7 @@
         canvas.classList.remove("is-dragging");
       });
 
-      elements.questionInteraction.append(heading, canvas, rotateControls, pointControls, readout);
+      elements.questionInteraction.append(canvas, rotateControls, pointControls, readout);
       elements.questionInteraction.hidden = false;
       drawPlot();
       vectorSpaceResizeObserver = new ResizeObserver(drawPlot);

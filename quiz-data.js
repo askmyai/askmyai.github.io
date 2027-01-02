@@ -77,11 +77,10 @@ window.QUIZ_DATA = {
       wrong: ["Dictionary words are cute, but tokenizers slice them up.", "Exactly. A token can be a word, part of one, or even punctuation.", "Some systems can use character-level tokens, but LLM tokenizers usually use larger chunks.", "Tokenizers differ between models, so tokens aren't universal units of meaning."]
     },
     {
-      dimension: "conceptual", topic: "embeddings", kicker: "VECTORS, NOT VIBES.",
+      dimension: "conceptual", topic: "embeddings", kicker: "ROTATE THE 3D VECTOR SPACE, Nearby concepts are more related.",
       question: "Text is split into tokens. Each token gets an ID, which is used to look up a vector in a learned embedding matrix. What is this vector called, and what does it represent?",
       interaction: {
         type: "vector-space",
-        title: "ROTATE THE 3D VECTOR SPACE, Nearby concepts are more related.",
         prompt: "Select a concept to reveal its closest neighbor.",
         points: [
           { label: "cat", x: -0.72, y: -0.32, z: 0.1 },
