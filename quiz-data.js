@@ -260,12 +260,22 @@ window.QUIZ_DATA = {
       wrong: ["Right. Weights may be downloadable, but code, data, and usage rights are separate questions.", "Not necessarily. Weights can be released without the training data or source code, and license terms vary.", "Check the specific license: open weights do not automatically mean unrestricted use.", "Availability says nothing by itself about safety or accuracy; evaluate the model for your use case."]
     },
     {
-      dimension: "practical", topic: "multimodal", kicker: "MORE THAN A TEXT BOX. STILL NOT MAGIC.",
-      question: "What does “multimodal” mean for an AI model?",
-      answers: ["It can process or generate more than one kind of data, such as text, images, or audio.", "It runs on multiple computers at the same time.", "It combines several AI companies into one subscription.", "It can understand every modality with equal accuracy."],
-      correct: 0,
-      explanation: "Multimodal models work with multiple data types, such as text, images, or audio. The supported inputs and outputs—and reliability for each—vary by system and task.",
-      wrong: ["That’s it: more than one modality, such as text and images.", "That’s distributed computing, not what multimodal means.", "A surprisingly normal subscription plan, but not a model capability.", "Support does not mean equal performance. Always test the specific task."]
+      dimension: "practical", topic: "multimodal", kicker: "MULTIMODAL. STILL NOT MAGIC.",
+      question: "When you interact with an AI system like ChatGPT, are you interacting with just one LLM behind the scenes?",
+      answers: [
+        "Yes. Everything, including text, image and audio generation, is handled by a single LLM.",
+        "Not necessarily. AI assistants can combine different models, such as LLMs, image-generation diffusion models, and audio models.",
+        "No. Every AI assistant is actually a collection of independent LLMs.",
+        "Yes. But multimodal LLMs are simply trained on more text than regular LLMs."
+      ],
+      correct: 1,
+      explanation: "Not necessarily. An assistant may use a single model that handles multiple modalities or orchestrate specialized models—for example, an LLM, an image-generation diffusion model, and an audio model. The architecture varies by product.",
+      wrong: [
+        "Some assistants use one multimodal model, but others combine multiple specialized models.",
+        "Right. Assistants may combine language, image, and audio models; the architecture varies.",
+        "Assistants are not all collections of independent LLMs. Some use one multimodal model or combine different kinds of models.",
+        "Multimodality is not simply a matter of more text training; it involves handling additional modalities."
+      ]
     },
   ]
 };
